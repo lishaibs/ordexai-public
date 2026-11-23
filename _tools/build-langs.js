@@ -90,6 +90,7 @@ ${items.join('\n')}
   body = rep(body, 'href="privacy-policy.html"', `href="${L.privacyHref}"`, true);
   body = rep(body, 'href="accessibility.html"', `href="${L.a11yHref}"`, true);
   body = repRe(body, /\s*<a href="whatsapp-orders-guide\.html">[^<]*<\/a>(?=\s*<a href=)/, '');   // the guide is Hebrew-only
+  body = repRe(body, /<a class="foot-fb"[\s\S]*?<\/svg><\/a>/, '');   // the Facebook link is Hebrew-only
 
   // systems shown for this audience
   body = rep(body, '<span>Comax</span><span>SAP</span>', L.systems.map(s => `<span>${s}</span>`).join(''));
