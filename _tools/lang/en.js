@@ -72,7 +72,7 @@ const DICT = [
   ['פארמה', 'Pharma'],
   ['ועוד', 'and more'],
   ['יש לכם מערכת?', 'Have a system?'],
-  ['ההזמנה נקלטת ישר במערכת שלכם.', 'The order is entered straight into your system.'],
+  ['מחברים אותה כחלק מתהליך ההקמה.', 'We connect it as part of setup.'],
   ['רווחית', 'NetSuite'],
   ['פריוריטי', 'Dynamics 365'],
   ['אין מערכת?', 'No system?'],

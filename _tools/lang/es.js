@@ -62,7 +62,7 @@ const DICT = [
   ['פארמה', 'Farmacia'],
   ['ועוד', 'y más'],
   ['יש לכם מערכת?', '¿Tenés sistema de gestión?'],
-  ['ההזמנה נקלטת ישר במערכת שלכם.', 'El pedido se carga directo en tu sistema.'],
+  ['מחברים אותה כחלק מתהליך ההקמה.', 'Lo conectamos como parte de la puesta en marcha.'],
   ['רווחית', 'Tango'],
   ['פריוריטי', 'Bejerman'],
   ['אין מערכת?', '¿No tenés sistema?'],
