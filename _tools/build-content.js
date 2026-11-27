@@ -416,7 +416,7 @@ finish(() => {
     fs.writeFileSync(file, rendered.get(p.url));
     console.log('wrote ' + p.out);
   }
-  syncA11y(path.join(OUT, 'whatsapp-orders-guide.html'));
+  for (const a of extArticles) syncShared(path.join(OUT, a.file), a);
   updateSitemap(path.join(OUT, 'sitemap.xml'));
 });
 
@@ -429,13 +429,22 @@ function copySite(from, to) {
     if (e.isDirectory()) copySite(s, d); else fs.copyFileSync(s, d);
   }
 }
-// The hand-written guide carries the same accessibility widget as the generated pages (between build markers).
-function syncA11y(file) {
-  const html = fs.readFileSync(file, 'utf8');
-  const a = '<!-- build-content:a11y -->', b = '<!-- /build-content:a11y -->';
-  if (!html.includes(a) || !html.includes(b)) { warn(path.basename(file), 'no a11y markers; widget not synced'); return; }
-  const next = html.slice(0, html.indexOf(a) + a.length) + '\n' + tpl('a11y') + html.slice(html.indexOf(b));
-  if (next !== html) { fs.writeFileSync(file, next); console.log('synced a11y widget in ' + path.basename(file)); }
+// Hand-written pages in the knowledge center (the guide) get the same site header and accessibility widget
+// as the generated pages, rendered from _templates/ between build markers, so navigation stays identical.
+function syncShared(file, page) {
+  const nav = k => (page.area === k ? ' aria-current="true"' : '');
+  const parts = {
+    header: render('header', { navSolutions: nav('solutions'), navIntegrations: nav('integrations'), navGuides: nav('guides'), waHref: waHref(page.whatsapp_text) }),
+    a11y: tpl('a11y'),
+  };
+  let html = fs.readFileSync(file, 'utf8');
+  const before = html;
+  for (const [name, content] of Object.entries(parts)) {
+    const a = `<!-- build-content:${name} -->`, b = `<!-- /build-content:${name} -->`;
+    if (!html.includes(a) || !html.includes(b)) { warn(path.basename(file), `no ${name} markers; not synced`); continue; }
+    html = html.slice(0, html.indexOf(a) + a.length) + '\n' + content.replace(/\n?$/, '\n') + html.slice(html.indexOf(b));
+  }
+  if (html !== before) { fs.writeFileSync(file, html); console.log('synced header and a11y widget in ' + path.basename(file)); }
 }
 // Adds or updates the generated pages in sitemap.xml; never removes existing entries.
 function updateSitemap(file) {

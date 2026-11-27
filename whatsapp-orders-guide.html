@@ -76,15 +76,7 @@
     .skip-link{position:fixed;top:-60px;inset-inline-start:12px;z-index:100;background:var(--brand);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
     .skip-link:focus{top:12px}
     main:focus{outline:none}
-    [id]{scroll-margin-top:20px}
-
-    .top{background:linear-gradient(160deg,#12503a,var(--brand) 60%,var(--brand2));padding:.9rem 1.5rem}
-    .top-inner{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem}
-    .brand img{height:46px;width:auto;display:block;filter:drop-shadow(0 2px 7px rgba(0,0,0,.3))}
-    .top-actions{display:flex;align-items:center;gap:.8rem}
-    .top-link{color:rgba(255,255,255,.88);font-weight:600;font-size:.9rem;text-decoration:none}
-    .top-link:hover{color:#fff;text-decoration:underline}
-    .top-nav{display:flex;gap:1rem}
+    [id]{scroll-margin-top:84px}   /* clears the sticky site header (assets/content.css) */
     .more{margin-top:2.6rem}
     .more h2{margin-top:0}
     .more ul{list-style:none;display:grid;gap:.7rem}
@@ -136,11 +128,8 @@
     .ordex .btn-ghost:hover{background:rgba(255,255,255,.16)}
     footer{max-width:780px;margin:0 auto;padding:0 1.5rem 2.6rem;color:var(--ink3);font-size:.85rem}
     footer a{color:var(--teal-ink)}
+    @media(max-width:760px){[id]{scroll-margin-top:110px}}
     @media(max-width:600px){
-      .top{padding:.8rem 1rem}
-      .brand img{height:40px}
-      .top-link{display:none}
-      .top-nav .top-link:not(:last-child){display:inline;font-size:.85rem}
       main{padding:1.8rem 1.1rem 3rem}
       .option dl{grid-template-columns:1fr;gap:.1rem}
       .option dd{margin-bottom:.5rem}
@@ -149,17 +138,21 @@
   </style>
 </head>
 <body>
+<!-- build-content:header -->
 <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
-
-<header class="top">
-  <div class="top-inner">
-    <a class="brand" href="index.html" aria-label="OrdexAI, לדף הבית"><img src="assets/ordexai-logo.png" alt="OrdexAI" width="74" height="46"></a>
-    <div class="top-actions">
-      <nav class="top-nav" aria-label="ניווט ראשי"><a class="top-link" href="solutions/">פתרונות</a><a class="top-link" href="guides/">מרכז ידע</a><a class="top-link" href="index.html">לאתר הראשי</a></nav>
-      <a class="btn btn-wa" href="https://wa.me/972556654664?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20OrdexAI%20%F0%9F%91%8B" target="_blank" rel="noopener noreferrer">דברו איתנו בוואטסאפ</a>
-    </div>
+<header class="cp-top">
+  <div class="cp-top-in">
+    <a class="cp-logo" href="/" aria-label="OrdexAI, לדף הבית"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="66" height="41"></a>
+    <nav class="cp-nav" aria-label="ניווט ראשי">
+      <a href="/solutions/">פתרונות</a>
+      <a href="/integrations/">חיבור למערכות</a>
+      <a href="/guides/" aria-current="true">מרכז ידע</a>
+      <a href="/">דף הבית</a>
+    </nav>
+    <a class="cp-cta" href="https://wa.me/972556654664?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20OrdexAI%20%F0%9F%91%8B" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.625a.75.75 0 00.921.921l5.772-1.466A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg><span class="l">דברו איתנו בוואטסאפ</span><span class="s">וואטסאפ</span></a>
   </div>
 </header>
+<!-- /build-content:header -->
 
 <main id="main" tabindex="-1">
   <article>
@@ -279,6 +272,7 @@
   <a href="index.html">דף הבית</a> ·
   <a href="index.html#faq">שאלות נפוצות</a> ·
   <a href="solutions/">פתרונות</a> ·
+  <a href="integrations/">חיבור למערכות</a> ·
   <a href="guides/">מרכז ידע</a> ·
   <a href="privacy-policy.html">מדיניות פרטיות</a> ·
   <a href="accessibility.html">הצהרת נגישות</a>

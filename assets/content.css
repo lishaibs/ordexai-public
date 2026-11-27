@@ -1,7 +1,7 @@
 /* Content pages (solutions, integrations, knowledge center), built by _tools/build-content.js.
    Page styles are scoped to body.cp so the hand-written guide can load this file for the shared
    accessibility widget only. Tokens match the home page design system. */
-.cp,.a11y,body.hc,body.ul-links{
+.cp,.cp-top,.a11y,body.hc,body.ul-links{
   --wa:#25d366; --wa-dark:#128c7e; --brand:#0c3b2b; --brand2:#082419;
   --ink:#0d1f18; --ink2:#3f574c; --ink3:#536b60; --teal-ink:#0f7166; --on-wa:#052a1c;
   --bg:#f5f8f6; --bg-tint:#edf5f0; --card:#fff; --border:#dde8e2; --border-strong:#c7dbd0;

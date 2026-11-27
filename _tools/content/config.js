@@ -26,6 +26,8 @@ module.exports = {
       description: 'קטלוג בלינק, הקטלוג של WhatsApp Business או AI שקורא את ההודעות: מה כל דרך דורשת מהלקוחות, ומתי כל אחת מתאימה.',
       published: '2026-10-11',
       kicker: 'מדריך',
+      area: 'guides',
+      whatsapp_text: 'היי, קראתי את המדריך באתר ואשמח לשמוע על OrdexAI 👋',
     },
   ],
 
