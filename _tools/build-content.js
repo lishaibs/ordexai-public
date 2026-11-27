@@ -1,0 +1,460 @@
+// Builds the solution, integration and knowledge-center pages from Markdown:
+//   node _tools/build-content.js                 → writes the pages into the site + updates sitemap.xml
+//   node _tools/build-content.js --check         → runs every check, writes nothing
+//   node _tools/build-content.js --out DIR [--extra DRAFTS_DIR]
+//        → local preview: copies the site to DIR and builds there, optionally with drafts kept OUTSIDE the repo
+//
+// Sources:   _content/<area>/<slug>.md  → /<area>/<slug>/index.html   (index.md → /<area>/index.html)
+// Templates: _templates/ (head, header, footer, a11y, contact, solution, article, hub)
+// Assets:    assets/content.css, assets/content.js
+// Folders starting with "_" are not published by GitHub Pages, but they ARE public on GitHub: no drafts or notes here.
+//
+// The build stops (exit 1) on: a missing required field, a broken internal link, an orphan page, more than one H1,
+// a duplicate title or meta description, a meta description outside 25–160 characters, an FAQ question repeated
+// on two pages, draft: true, an integration page without status, and direct-ingestion wording on a page that is not live.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { frontMatter, sections, markdown, inline, esc } = require('./content/markdown');
+const CFG = require('./content/config');
+
+const REPO = path.join(__dirname, '..');
+const args = process.argv.slice(2);
+const opt = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
+const CHECK_ONLY = args.includes('--check');
+const OUT = opt('--out') ? path.resolve(opt('--out')) : REPO;
+const EXTRA = opt('--extra') ? path.resolve(opt('--extra')) : null;
+if (EXTRA && OUT === REPO) { console.error('--extra (drafts) needs --out: drafts are never written into the repo'); process.exit(1); }
+
+const errors = [], warnings = [];
+const fail = (where, msg) => errors.push(`${where}: ${msg}`);
+const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+
+/* ---------- read sources ---------- */
+function walk(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+    const p = path.join(dir, e.name);
+    return e.isDirectory() ? walk(p) : e.name.endsWith('.md') ? [p] : [];
+  });
+}
+const sources = [...walk(path.join(REPO, '_content')).map(f => ({ f, root: path.join(REPO, '_content'), extra: false })),
+  ...(EXTRA ? walk(EXTRA).map(f => ({ f, root: EXTRA, extra: true })) : [])];
+
+const KIND_LABEL = { audience: 'פתרון לפי סוג עסק', capability: 'יכולת', integration: 'חיבור למערכת' };
+// The 10-block solution template. req: required, opt: optional, no: not used, per page kind.
+const BLOCKS = [
+  { id: 'hero', n: 1, name: 'פתיחה', integration: 'req', audience: 'req', capability: 'req' },
+  { id: 'problem', n: 2, name: 'הבעיה היום', integration: 'req', audience: 'req', capability: 'req' },
+  { id: 'example', n: 3, name: 'דוגמה מהשטח', integration: 'req', audience: 'req', capability: 'req' },
+  { id: 'how', n: 4, name: 'איך זה עובד', integration: 'req', audience: 'req', capability: 'req' },
+  { id: 'erp-fit', n: 5, name: 'התאמה למערכת', integration: 'req', audience: 'no', capability: 'no' },
+  { id: 'requirements', n: 6, name: 'מה נדרש מכם', integration: 'req', audience: 'opt', capability: 'opt' },
+  { id: 'exceptions', n: 7, name: 'טיפול בחריגים', integration: 'req', audience: 'opt', capability: 'req' },
+  { id: 'faq', n: 8, name: 'שאלות נפוצות', integration: 'req', audience: 'req', capability: 'req' },
+  { id: 'reading', n: 9, name: 'קריאה נוספת', auto: true },
+  { id: 'contact', n: 10, name: 'פנייה', auto: true },
+];
+const REQUIRED = {
+  common: ['type', 'title', 'description', 'h1', 'lead', 'updated', 'whatsapp_text'],
+  solution: ['kind', 'kicker', 'nav_title', 'summary'],
+  article: ['kicker', 'published', 'nav_title', 'summary', 'related'],
+  hub: ['kicker', 'nav_title', 'summary'],
+};
+
+const pages = sources.map(({ f, root, extra }) => {
+  const rel = path.relative(root, f).split(path.sep).join('/');
+  const where = (extra ? '[drafts] ' : '_content/') + rel;
+  const { data, body } = frontMatter(fs.readFileSync(f, 'utf8'));
+  const slug = rel.replace(/\.md$/, '');
+  const url = '/' + (slug.endsWith('index') ? slug.replace(/index$/, '') : slug + '/');
+  return { where, rel, data, body, url, out: url.slice(1) + 'index.html', extra };
+});
+
+for (const p of pages) {
+  const d = p.data;
+  if (d.draft === true && !p.extra) fail(p.where, 'draft: true. Drafts stay outside the repo (the repo, its branches and history are public)');
+  for (const k of [...REQUIRED.common, ...(REQUIRED[d.type] || [])]) if (d[k] === undefined || d[k] === '' || (Array.isArray(d[k]) && !d[k].length)) fail(p.where, `missing required field "${k}"`);
+  if (!REQUIRED[d.type]) fail(p.where, `type must be solution, article or hub (got "${d.type}")`);
+  if (d.type === 'solution') {
+    if (!KIND_LABEL[d.kind]) fail(p.where, `kind must be audience, capability or integration (got "${d.kind}")`);
+    if (d.kind === 'integration') {
+      if (!d.system) fail(p.where, 'integration page without "system"');
+      if (!d.status) fail(p.where, 'integration page without "status" (no default: live, onboarding or file)');
+      else if (!CFG.status[d.status]) fail(p.where, `unknown status "${d.status}"`);
+    }
+  }
+  if (d.type === 'solution' && !/^\/(solutions|integrations)\//.test(p.url)) fail(p.where, 'solution pages live under _content/solutions/ or _content/integrations/');
+  if (d.type === 'article' && !p.url.startsWith('/guides/')) fail(p.where, 'articles live under _content/guides/');
+}
+if (errors.length) finish();
+
+/* ---------- helpers ---------- */
+const abs = u => CFG.site + u;
+const waHref = text => `https://wa.me/${CFG.waNumber}?text=${encodeURIComponent(text)}`;
+const byUrl = new Map(pages.map(p => [p.url, p]));
+const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const tpl = name => fs.readFileSync(path.join(REPO, '_templates', name + '.html'), 'utf8');
+function render(name, vars) {
+  let s = tpl(name);
+  for (let i = 0; i < 3; i++) s = s.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (m, n) => tpl(n).replace(/\n$/, ''));
+  s = s.replace(/\{\{\{\s*([\w]+)\s*\}\}\}/g, (m, k) => { if (vars[k] === undefined) throw new Error(`template ${name}: no value for {{{${k}}}}`); return vars[k]; });
+  return s.replace(/\{\{\s*([\w]+)\s*\}\}/g, (m, k) => { if (vars[k] === undefined) throw new Error(`template ${name}: no value for {{${k}}}`); return esc(vars[k]); });
+}
+const fmtDate = iso => { const [y, m] = iso.split('-').map(Number); return ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'][m - 1] + ' ' + y; };
+
+const AREA = {
+  solutions: { name: 'פתרונות', url: '/solutions/' },
+  integrations: { name: 'חיבור למערכות', url: '/integrations/' },
+  guides: { name: 'מרכז ידע', url: '/guides/' },
+};
+function crumbs(p) {
+  const area = p.url.split('/')[1];
+  const list = [{ name: 'OrdexAI', url: '/' }];
+  if (p.data.type !== 'hub') list.push(AREA[area]);
+  list.push({ name: p.data.nav_title, url: p.url });
+  return list;
+}
+const crumbsHtml = list => `<nav class="cp-crumbs" aria-label="פירורי לחם"><ol>${list.map((c, i) => i === list.length - 1
+  ? `<li><span aria-current="page">${esc(c.name)}</span></li>` : `<li><a href="${c.url}">${esc(c.name)}</a></li>`).join('')}</ol></nav>`;
+const crumbsLd = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.url) })) });
+
+const ORG = { '@type': 'Organization', '@id': CFG.site + '/#organization', name: 'OrdexAI', url: CFG.site + '/', logo: { '@type': 'ImageObject', url: CFG.site + '/assets/ordexai-icon-512.png' } };
+function authorLd() {
+  const a = { '@type': 'Person', name: CFG.author.name, jobTitle: CFG.author.role, worksFor: { '@id': ORG['@id'] } };
+  if (CFG.author.linkedin) a.sameAs = [CFG.author.linkedin];
+  return a;
+}
+const linkedinLink = () => CFG.author.linkedin
+  ? `<a href="${esc(CFG.author.linkedin)}" target="_blank" rel="noopener noreferrer me">לפרופיל בלינקדאין</a>` : '';
+if (!CFG.author.linkedin) warn('_tools/content/config.js', 'author.linkedin is empty: articles and the authority block are built without the LinkedIn link and Article.author.sameAs');
+
+/* ---------- articles index (generated + hand-written) ---------- */
+const extArticles = CFG.externalArticles.map(a => {
+  const file = path.join(REPO, a.file);
+  if (!fs.existsSync(file)) { fail('config externalArticles', `${a.file} not found`); return null; }
+  const html = fs.readFileSync(file, 'utf8');
+  return { ...a, external: true, links: [...html.matchAll(/href="([^"#]+)/g)].map(m => normLink(m[1], a.url)).filter(Boolean) };
+}).filter(Boolean);
+
+function normLink(href, from) {
+  if (/^(mailto:|tel:|#|data:|javascript:)/.test(href)) return null;
+  if (href.startsWith(CFG.site)) href = href.slice(CFG.site.length) || '/';
+  if (/^https?:\/\//.test(href)) return null;
+  const u = new URL(href, 'https://x' + from);
+  return u.pathname;
+}
+
+/* ---------- render ---------- */
+function bodyLinks(html, from) { return [...html.matchAll(/href="([^"]+)"/g)].map(m => normLink(m[1], from)).filter(Boolean); }
+
+function readingCards(items) {
+  return `<div class="cp-cards">${items.map(it => `<a class="cp-card" href="${it.url}"><span class="cp-card-k">${esc(it.kicker)}</span><strong>${esc(it.title)}</strong><span class="cp-card-d">${esc(it.summary)}</span></a>`).join('')}</div>`;
+}
+const cardOf = p => p.external
+  ? { url: p.url, kicker: p.kicker, title: p.title, summary: p.description }
+  : { url: p.url, kicker: p.data.type === 'solution' ? KIND_LABEL[p.data.kind] : p.data.kicker, title: p.data.nav_title, summary: p.data.summary };
+
+const statusTag = d => {
+  if (d.kind !== 'integration') return '';
+  const s = CFG.status[d.status];
+  return `<p class="cp-status cp-status-${d.status}"><span class="cp-status-l">${esc(s.label)}</span>${esc(s.text(d.system))}</p>`;
+};
+
+function authorityBlock(p) {
+  const d = p.data;
+  if (d.type === 'article') {
+    return `<aside class="cp-author" aria-label="על הכותב"><div class="cp-author-av" aria-hidden="true">${esc(CFG.author.name[0])}</div><div><p class="cp-author-n">${esc(CFG.author.name)} · ${esc(CFG.author.role)}</p><p>${esc(CFG.author.bio)}</p>${CFG.author.linkedin ? `<p>${linkedinLink()}</p>` : ''}</div></aside>`;
+  }
+  if (d.authority) {
+    return `<section class="cp-sec cp-sec-tint" aria-labelledby="authority-h"><div class="cp-wrap"><div class="cp-authority"><div class="cp-author-av" aria-hidden="true">${esc(CFG.author.name[0])}</div><div>
+      <h2 id="authority-h">${inline(d.authority_title || 'מי שבנה את זה מכיר את המחסן')}</h2>
+      <p>${inline(d.authority)}</p>
+      <p class="cp-authority-links"><a class="cp-btn cp-btn-wa" href="${waHref(d.authority_whatsapp || d.whatsapp_text)}" target="_blank" rel="noopener noreferrer">לשיחת ייעוץ בוואטסאפ</a>${CFG.author.linkedin ? ' ' + linkedinLink() : ''}</p>
+    </div></div></div></section>`;
+  }
+  return '';
+}
+
+const rendered = new Map();
+const faqIndex = new Map();
+function addFaq(q, where) {
+  const k = strip(q).replace(/[?؟.!\s]+$/, '').replace(/\s+/g, ' ');
+  if (faqIndex.has(k) && faqIndex.get(k) !== where) fail(where, `FAQ question also appears on ${faqIndex.get(k)}: "${k}"`);
+  faqIndex.set(k, where);
+}
+{ // the home page FAQ counts too
+  const home = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8');
+  for (const m of home.matchAll(/<summary>([\s\S]*?)<\/summary>/g)) addFaq(m[1], 'index.html');
+}
+
+const articles = () => [...pages.filter(p => p.data.type === 'article'), ...extArticles];
+const solutionsOf = kind => pages.filter(p => p.data.type === 'solution' && p.data.kind === kind);
+
+function hubList(name, where) {
+  const [what, kind] = name.split(':');
+  let items;
+  if (what === 'articles') items = articles().sort((a, b) => String(b.data ? b.data.published : b.published).localeCompare(String(a.data ? a.data.published : a.published)));
+  else if (what === 'solutions') items = solutionsOf(kind);
+  else if (what === 'integrations') items = solutionsOf('integration');
+  else { fail(where, `unknown list [[list:${name}]]`); return ''; }
+  if (!items.length) return name === 'integrations' ? '' : '';
+  return readingCards(items.map(cardOf));
+}
+
+function solutionBlocks(p) {
+  const d = p.data;
+  const { intro, sections: secs } = sections(p.body);
+  if (strip(intro)) fail(p.where, 'text before the first "## … {#block}" heading: every section must be a template block');
+  const order = BLOCKS.map(b => b.id);
+  let last = -1;
+  const seen = new Set();
+  for (const s of secs) {
+    const b = BLOCKS.find(x => x.id === s.id);
+    if (!b || b.auto || b.id === 'hero') { fail(p.where, `"## ${strip(s.title)}" needs a block id: {#${BLOCKS.filter(x => !x.auto && x.id !== 'hero').map(x => x.id).join('|#')}}`); continue; }
+    if (b[d.kind] === 'no') fail(p.where, `block ${b.n} (${b.id}) is only for integration pages`);
+    if (order.indexOf(b.id) < last) fail(p.where, `block ${b.id} is out of template order`);
+    last = order.indexOf(b.id);
+    seen.add(b.id);
+  }
+  for (const b of BLOCKS) if (!b.auto && b.id !== 'hero' && b[d.kind] === 'req' && !seen.has(b.id)) fail(p.where, `missing required block ${b.n} "${b.name}" ({#${b.id}})`);
+  return secs.map((s, i) => {
+    let html = s.html;
+    if (s.id === 'how') html = html.replace(/<ol>/, '<ol class="cp-steps">');
+    if (s.id === 'faq') {
+      const qs = [...html.matchAll(/<h3>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3>|$)/g)];
+      if (qs.length < 3 || qs.length > 5) fail(p.where, `FAQ needs 3–5 questions (### …), found ${qs.length}`);
+      qs.forEach(m => addFaq(m[1], p.where));
+      html = `<div class="cp-faq">${qs.map(m => `<details><summary>${m[1]}</summary><div class="cp-ans">${m[2].trim()}</div></details>`).join('')}</div>`;
+    }
+    const tint = i % 2 ? ' cp-sec-tint' : '';
+    const wide = s.id === 'example' ? ' cp-wrap-wide' : '';
+    return `  <section class="cp-sec cp-b-${s.id}${tint}" id="${s.id}" aria-labelledby="${s.id}-h">
+    <div class="cp-wrap${wide}">
+      <h2 id="${s.id}-h">${s.title}</h2>
+${html}    </div>
+  </section>`;
+  }).join('\n');
+}
+
+function hubBlocks(p) {
+  const { intro, sections: secs } = sections(p.body);
+  const fill = html => html.replace(/\[\[list:([\w:-]+)\]\]/g, (m, n) => hubList(n, p.where));
+  const parts = [];
+  if (strip(intro)) parts.push({ id: 'intro', title: '', html: intro });
+  parts.push(...secs);
+  return parts.map(s => ({ ...s, html: fill(s.html) }))
+    .filter(s => strip(s.html) || /cp-card/.test(s.html))            // e.g. an integrations list with no pages yet
+    .map((s, i) => {
+    let html = s.html;
+    if (s.id === 'steps') html = html.replace(/<ol>/, '<ol class="cp-steps">');
+    const id = s.id || 'sec-' + i;
+    return `  <section class="cp-sec${i % 2 ? ' cp-sec-tint' : ''}" id="${id}"${s.title ? ` aria-labelledby="${id}-h"` : ''}>
+    <div class="cp-wrap">
+${s.title ? `      <h2 id="${id}-h">${s.title}</h2>\n` : ''}${html}    </div>
+  </section>`;
+  }).join('\n');
+}
+
+function articleBody(p) {
+  const parts = markdown(p.body);
+  const heads = [];
+  let n = 0;
+  const html = parts.map(x => {
+    if (typeof x !== 'object') return x;
+    if (x.level === 2) {
+      const id = x.id || 'part-' + (++n);
+      heads.push({ id, text: strip(x.html) });
+      return x.html.replace(/^<h2[^>]*>/, `<h2 id="${id}">`);
+    }
+    return x.html;
+  }).join('\n');
+  const toc = heads.length >= 3 ? `<nav class="cp-toc" aria-label="תוכן המאמר"><strong>במאמר</strong><ul>${heads.map(h => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ul></nav>` : '';
+  const words = strip(html).split(' ').length;
+  return { html, toc, minutes: Math.max(2, Math.round(words / 180)) };
+}
+
+function readingFor(p) {
+  const d = p.data;
+  let items = [];
+  if (d.type === 'article') {
+    items = d.related.map(u => {
+      const a = byUrl.get(u) || extArticles.find(x => x.url === u);
+      if (!a) fail(p.where, `related article ${u} not found`);
+      return a;
+    }).filter(Boolean);
+    if (items.length < 1 || items.length > 2) fail(p.where, 'related: list 1–2 related articles');
+    const sol = d.solution ? byUrl.get(d.solution) : null;
+    if (d.solution && !sol) fail(p.where, `solution ${d.solution} not found`);
+    if (sol) items = [sol, ...items];
+    const own = bodyLinks(markdown(p.body).map(x => typeof x === 'object' ? x.html : x).join(''), p.url);
+    if (!own.some(u => /^\/(solutions|integrations)\//.test(u))) fail(p.where, 'the article text must link to at least one solution or integration page');
+    for (const u of d.related) if (!own.includes(u)) warn(p.where, `related article ${u} is listed but not linked from the text`);
+  } else if (d.type === 'solution') {
+    // articles that link to this page (backlinks), newest first, then one complementary solution page
+    const links = a => a.external ? a.links : bodyLinks(markdown(a.body).map(x => typeof x === 'object' ? x.html : x).join(''), a.url);
+    items = articles().filter(a => links(a).includes(p.url))
+      .sort((a, b) => String(b.data ? b.data.published : b.published).localeCompare(String(a.data ? a.data.published : a.published))).slice(0, 3);
+    if (items.length < 2) fail(p.where, `further reading: only ${items.length} article(s) link to this page; block 9 needs 2–3`);
+    const comp = d.complement ? byUrl.get(d.complement) : pages.find(x => x !== p && x.data.type === 'solution');
+    if (d.complement && !comp) fail(p.where, `complement ${d.complement} not found`);
+    if (comp) items.push(comp);
+  } else return '';
+  if (!items.length) return '';
+  return `  <section class="cp-sec cp-reading" id="reading" aria-labelledby="reading-h">
+    <div class="cp-wrap">
+      <h2 id="reading-h">${d.type === 'article' ? 'להמשך קריאה' : 'קריאה נוספת'}</h2>
+      ${readingCards(items.map(cardOf))}
+    </div>
+  </section>`;
+}
+
+for (const p of pages) {
+  const d = p.data;
+  const list = crumbs(p);
+  const area = p.url.split('/')[1];
+  const nav = k => (area === k ? ' aria-current="' + (p.url === '/' + k + '/' ? 'page' : 'true') + '"' : '');
+  const usesTrademarks = d.kind === 'integration' || d.trademarks === true || (p.url === '/integrations/');
+  const vars = {
+    source: '_content/' + p.rel, title: d.title, description: d.description, canonical: abs(p.url),
+    ogType: d.type === 'article' ? 'article' : 'website', ogTitle: d.og_title || d.h1,
+    navSolutions: nav('solutions'), navIntegrations: nav('integrations'), navGuides: nav('guides'),
+    waHref: waHref(d.whatsapp_text), breadcrumbs: crumbsHtml(list), kicker: d.kicker, h1: d.h1, lead: d.lead,
+    cta: d.cta || 'לשיחת הדגמה בוואטסאפ',
+    contactTitle: d.contact_title || 'רוצים לראות את זה על ההזמנות שלכם?',
+    contactText: d.contact_text || 'שיחה קצרה בוואטסאפ, ונראה לכם איך הזמנה עוברת מהודעה להזמנה מסודרת.',
+    formSubject: 'פנייה מאתר OrdexAI: ' + d.nav_title, pageName: d.nav_title + ' (' + p.url + ')',
+    year: String(new Date().getFullYear()),
+    trademarks: usesTrademarks ? '<p class="cp-tm">שמות המערכות המוזכרים בעמוד הם סימני מסחר של בעליהם. OrdexAI אינה מוצר של בעלי המערכות ואינה קשורה אליהם.</p>' : '',
+    authority: authorityBlock(p), reading: readingFor(p),
+  };
+  let graph;
+  if (d.type === 'solution') {
+    vars.statusTag = statusTag(d);
+    vars.blocks = solutionBlocks(p);
+    graph = [crumbsLd(list), { '@type': 'Service', '@id': abs(p.url) + '#service', name: d.nav_title, serviceType: d.service_type || d.nav_title, description: d.description, url: abs(p.url), inLanguage: 'he', areaServed: 'IL', provider: { '@id': ORG['@id'] }, audience: d.audience ? { '@type': 'BusinessAudience', audienceType: d.audience } : undefined }];
+  } else if (d.type === 'article') {
+    const a = articleBody(p);
+    vars.body = a.html; vars.toc = a.toc;
+    vars.byline = `מאת <strong>${esc(CFG.author.name)}</strong>${CFG.author.linkedin ? ` (${linkedinLink()})` : ''} · פורסם ב${fmtDate(d.published)}${d.updated !== d.published ? ` · עודכן ב${fmtDate(d.updated)}` : ''} · קריאה של כ-${a.minutes} דקות`;
+    graph = [{ '@type': 'Article', '@id': abs(p.url) + '#article', headline: d.h1, description: d.description, inLanguage: 'he', datePublished: d.published, dateModified: d.updated, image: CFG.site + '/assets/og-image.jpg', mainEntityOfPage: abs(p.url), author: authorLd(), publisher: ORG }, crumbsLd(list)];
+  } else {
+    vars.blocks = hubBlocks(p);
+    graph = [crumbsLd(list), { '@type': 'CollectionPage', '@id': abs(p.url) + '#page', name: d.nav_title, description: d.description, url: abs(p.url), inLanguage: 'he', isPartOf: { '@id': CFG.site + '/#website' } }];
+  }
+  vars.jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).split('\n').map(l => '  ' + l).join('\n');
+  rendered.set(p.url, render(d.type, vars));
+}
+
+/* ---------- checks on the output ---------- */
+const exists = rel => fs.existsSync(path.join(OUT, rel)) || fs.existsSync(path.join(REPO, rel));
+function targetFile(pathname) {
+  const rel = decodeURIComponent(pathname).replace(/^\//, '');
+  if (rel === '' || rel.endsWith('/')) return rel + 'index.html';
+  return rel;
+}
+const htmlOf = url => rendered.get(url) || null;
+const allLinked = new Set();
+const hubUrls = new Set(pages.filter(p => p.data.type === 'hub').map(p => p.url));
+const checkPages = [...pages.map(p => ({ url: p.url, where: p.where, html: rendered.get(p.url), gen: p })),
+  ...extArticles.map(a => ({ url: a.url, where: a.file, html: fs.readFileSync(path.join(REPO, a.file), 'utf8') }))];
+
+for (const c of checkPages) {
+  const h1s = (c.html.match(/<h1[\s>]/g) || []).length;
+  if (h1s !== 1) fail(c.where, `${h1s} <h1> elements (exactly one allowed)`);
+  const ids = new Set([...c.html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+  for (const m of c.html.matchAll(/href="([^"]+)"/g)) {
+    const href = m[1].replace(/&amp;/g, '&');
+    if (href.startsWith('#')) { if (href.length > 1 && !ids.has(href.slice(1))) fail(c.where, `broken anchor ${href}`); continue; }
+    const pn = normLink(href, c.url);
+    if (!pn) continue;
+    const hash = href.includes('#') ? href.split('#')[1] : '';
+    const genTarget = rendered.has(pn) ? pn : null;
+    if (!genTarget && !exists(targetFile(pn))) { fail(c.where, `broken internal link ${href}`); continue; }
+    if (hash && genTarget && !new RegExp(`\\sid="${hash}"`).test(rendered.get(genTarget))) fail(c.where, `broken anchor ${href}`);
+    if (hubUrls.has(c.url)) allLinked.add(pn);
+  }
+  if (c.gen) {
+    const d = c.gen.data;
+    const desc = d.description;
+    if (desc.length < 25 || desc.length > 160) fail(c.where, `meta description is ${desc.length} characters (25–160)`);
+    const live = d.kind === 'integration' && d.status === 'live';
+    if (!live) {
+      for (const [label, text] of [['title', d.title], ['h1', d.h1], ['description', d.description], ['page text', strip(c.html.replace(/<script[\s\S]*?<\/script>/g, ''))]]) {
+        const m = text.match(CFG.directIngestion);
+        if (m) fail(c.where, `${label} presents direct ingestion ("${m[0]}") but the page is not an integration page with status: live (D1)`);
+      }
+    }
+  }
+}
+// orphans: every page except hubs must be linked from a hub; hubs are linked from the site navigation
+for (const c of checkPages) if (!hubUrls.has(c.url) && !allLinked.has(c.url)) fail(c.where, `orphan page: no hub page links to ${c.url}`);
+for (const a of Object.values(AREA)) if (!rendered.has(a.url)) fail('_content/', `hub ${a.url} is missing (the navigation links to it)`);
+
+// duplicate titles / descriptions across the whole site
+{
+  const seenT = new Map(), seenD = new Map();
+  const siteFiles = fs.readdirSync(REPO).filter(f => f.endsWith('.html')).concat(['en/index.html', 'es/index.html', 'es/accesibilidad.html', 'es/privacidad.html'].filter(f => fs.existsSync(path.join(REPO, f))));
+  const entries = [...siteFiles.map(f => ({ where: f, html: fs.readFileSync(path.join(REPO, f), 'utf8') })),
+    ...pages.map(p => ({ where: p.where, html: rendered.get(p.url) }))];
+  for (const e of entries) {
+    const t = (e.html.match(/<title>([\s\S]*?)<\/title>/) || [])[1];
+    const dsc = (e.html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+    if (t) { if (seenT.has(t)) fail(e.where, `duplicate <title> (also on ${seenT.get(t)})`); seenT.set(t, e.where); }
+    if (dsc) { if (seenD.has(dsc)) fail(e.where, `duplicate meta description (also on ${seenD.get(dsc)})`); seenD.set(dsc, e.where); }
+  }
+  const wa = new Map();
+  for (const p of pages) { const t = p.data.whatsapp_text; if (wa.has(t)) fail(p.where, `whatsapp_text also used on ${wa.get(t)} (each page needs its own, to tell leads apart)`); wa.set(t, p.where); }
+}
+
+finish(() => {
+  if (CHECK_ONLY) { console.log(`checked ${pages.length} pages: OK`); return; }
+  if (OUT !== REPO) copySite(REPO, OUT);
+  for (const p of pages) {
+    const file = path.join(OUT, p.out);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, rendered.get(p.url));
+    console.log('wrote ' + p.out);
+  }
+  syncA11y(path.join(OUT, 'whatsapp-orders-guide.html'));
+  updateSitemap(path.join(OUT, 'sitemap.xml'));
+});
+
+/* ---------- output helpers ---------- */
+function copySite(from, to) {
+  fs.mkdirSync(to, { recursive: true });
+  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    if (e.name.startsWith('.') || e.name.startsWith('_')) continue;
+    const s = path.join(from, e.name), d = path.join(to, e.name);
+    if (e.isDirectory()) copySite(s, d); else fs.copyFileSync(s, d);
+  }
+}
+// The hand-written guide carries the same accessibility widget as the generated pages (between build markers).
+function syncA11y(file) {
+  const html = fs.readFileSync(file, 'utf8');
+  const a = '<!-- build-content:a11y -->', b = '<!-- /build-content:a11y -->';
+  if (!html.includes(a) || !html.includes(b)) { warn(path.basename(file), 'no a11y markers; widget not synced'); return; }
+  const next = html.slice(0, html.indexOf(a) + a.length) + '\n' + tpl('a11y') + html.slice(html.indexOf(b));
+  if (next !== html) { fs.writeFileSync(file, next); console.log('synced a11y widget in ' + path.basename(file)); }
+}
+// Adds or updates the generated pages in sitemap.xml; never removes existing entries.
+function updateSitemap(file) {
+  let xml = fs.readFileSync(file, 'utf8');
+  for (const p of pages) {
+    const loc = abs(p.url);
+    const entry = `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${p.data.updated}</lastmod>\n  </url>\n`;
+    const re = new RegExp(`  <url>\\s*<loc>${loc.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}</loc>[\\s\\S]*?</url>\\n`);
+    xml = re.test(xml) ? xml.replace(re, m => m.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${p.data.updated}</lastmod>`)) : xml.replace('</urlset>', entry + '</urlset>');
+  }
+  fs.writeFileSync(file, xml);
+  console.log('updated sitemap.xml');
+}
+
+function finish(then) {
+  for (const w of warnings) console.warn('warning: ' + w);
+  if (errors.length) {
+    console.error(`\n${errors.length} problem(s), nothing written:\n  ` + errors.join('\n  '));
+    process.exit(1);
+  }
+  if (then) then();
+}

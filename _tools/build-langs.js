@@ -90,6 +90,9 @@ ${items.join('\n')}
   body = rep(body, 'href="privacy-policy.html"', `href="${L.privacyHref}"`, true);
   body = rep(body, 'href="accessibility.html"', `href="${L.a11yHref}"`, true);
   body = repRe(body, /\s*<a href="whatsapp-orders-guide\.html">[^<]*<\/a>(?=\s*<a href=)/, '');   // the guide is Hebrew-only
+  // links to the Hebrew-only content pages (solutions, knowledge center): marked data-he-only in index.html
+  body = repRe(body, /\n\s*<li data-he-only>[\s\S]*?<\/li>/g, '');
+  body = repRe(body, /\s*<a [^>]*data-he-only[^>]*>[^<]*<\/a>/g, '');
   body = repRe(body, /<a class="foot-fb"[\s\S]*?<\/svg><\/a>/, '');   // the Facebook link is Hebrew-only
 
   // systems shown for this audience
@@ -187,7 +190,7 @@ ${JSON.stringify(ld, null, 2).split('\n').map(l => '  ' + l).join('\n')}
 
   const leftovers = out.replace(HE_LINK, '').match(/.{0,40}[֐-׿].{0,40}/g);
   if (leftovers) throw new Error(`Hebrew left in the ${L.code} page:\n  ` + [...new Set(leftovers)].slice(0, 15).join('\n  '));
-  const forbidden = ['note-he', 'film-poster.jpg"', 'ordexai-film.mp4"', '.he.vtt', 'whatsapp-orders-guide', 'class="lang-he"', '%D7%'];
+  const forbidden = ['note-he', 'film-poster.jpg"', 'ordexai-film.mp4"', '.he.vtt', 'whatsapp-orders-guide', 'class="lang-he"', '%D7%', 'data-he-only', 'href="solutions/', 'href="guides/', 'href="integrations/'];
   if (L.privacyHref !== 'privacy-policy.html' && !L.privacyHref.startsWith('../')) forbidden.push('"privacy-policy.html"');
   for (const k of forbidden) if (out.includes(k)) throw new Error(`${L.code}: leftover ${k}`);
   if (!L.media.film && /data-film|filmModal/.test(body.replace(/<script>[\s\S]*<\/script>/, ''))) throw new Error(`${L.code}: film markup left`);

@@ -43,7 +43,8 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "OrdexAI", "item": "https://www.ordexai.com/" },
-          { "@type": "ListItem", "position": 2, "name": "איך מפסיקים להקליד הזמנות מוואטסאפ", "item": "https://www.ordexai.com/whatsapp-orders-guide.html" }
+          { "@type": "ListItem", "position": 2, "name": "מרכז ידע", "item": "https://www.ordexai.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "איך מפסיקים להקליד הזמנות מוואטסאפ", "item": "https://www.ordexai.com/whatsapp-orders-guide.html" }
         ]
       }
     ]
@@ -54,6 +55,9 @@
   <!-- Brand font loads without blocking the first paint -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap"></noscript>
+  <!-- shared accessibility widget (same as the content pages) -->
+  <link rel="stylesheet" href="assets/content.css">
+  <script src="assets/content.js" defer></script>
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     /* OrdexAI design-system tokens (same values as the home page) */
@@ -80,6 +84,12 @@
     .top-actions{display:flex;align-items:center;gap:.8rem}
     .top-link{color:rgba(255,255,255,.88);font-weight:600;font-size:.9rem;text-decoration:none}
     .top-link:hover{color:#fff;text-decoration:underline}
+    .top-nav{display:flex;gap:1rem}
+    .more{margin-top:2.6rem}
+    .more h2{margin-top:0}
+    .more ul{list-style:none;display:grid;gap:.7rem}
+    .more a{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:.9rem 1.1rem;text-decoration:none;box-shadow:var(--shadow)}
+    .more a span{display:block;color:var(--ink2);font-weight:400;font-size:.92rem}
     .btn{display:inline-flex;align-items:center;gap:8px;border-radius:50px;font-weight:800;text-decoration:none;font-size:.92rem;padding:.6rem 1.2rem;transition:background .2s}
     .btn-wa{background:var(--wa);color:var(--on-wa)}
     .btn-wa:hover{background:#2ee06f}
@@ -130,6 +140,7 @@
       .top{padding:.8rem 1rem}
       .brand img{height:40px}
       .top-link{display:none}
+      .top-nav .top-link:not(:last-child){display:inline;font-size:.85rem}
       main{padding:1.8rem 1.1rem 3rem}
       .option dl{grid-template-columns:1fr;gap:.1rem}
       .option dd{margin-bottom:.5rem}
@@ -144,7 +155,7 @@
   <div class="top-inner">
     <a class="brand" href="index.html" aria-label="OrdexAI, לדף הבית"><img src="assets/ordexai-logo.png" alt="OrdexAI" width="74" height="46"></a>
     <div class="top-actions">
-      <a class="top-link" href="index.html">לאתר הראשי</a>
+      <nav class="top-nav" aria-label="ניווט ראשי"><a class="top-link" href="solutions/">פתרונות</a><a class="top-link" href="guides/">מרכז ידע</a><a class="top-link" href="index.html">לאתר הראשי</a></nav>
       <a class="btn btn-wa" href="https://wa.me/972556654664?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20OrdexAI%20%F0%9F%91%8B" target="_blank" rel="noopener noreferrer">דברו איתנו בוואטסאפ</a>
     </div>
   </div>
@@ -152,7 +163,7 @@
 
 <main id="main" tabindex="-1">
   <article>
-    <nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">OrdexAI</a> ← מדריך</nav>
+    <nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">OrdexAI</a> ← <a href="guides/">מרכז ידע</a> ← מדריך</nav>
     <div class="kicker">מדריך למפיצים</div>
     <h1>איך מפסיקים להקליד הזמנות מוואטסאפ: 3 דרכים למפיצים ולספקים</h1>
     <p class="lead">לקוחות קבועים שולחים לכם הזמנות בוואטסאפ, ואחר כך מישהו צריך לעבור על כל הודעה, להתאים מוצרים ולהקליד הכול למערכת? יש שלוש דרכים להפסיק עם זה. ההבדל העיקרי ביניהן הוא כמה הן דורשות מהלקוחות לשנות הרגלים.</p>
@@ -251,6 +262,15 @@
         <a class="btn btn-ghost" href="index.html#top">להדגמה החיה באתר</a>
       </div>
     </section>
+
+    <section class="more" aria-labelledby="more-h">
+      <h2 id="more-h">קריאה נוספת</h2>
+      <ul>
+        <li><a href="guides/whatsapp-order-sku-errors/">טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן<span>כינויים, יחידות, וריאציות, מוצרים חלופיים וכתב יד, ומה עושים עם כל אחד מהם.</span></a></li>
+        <li><a href="solutions/sku-matching/">התאמת מק״טים אוטומטית<span>איך כל שורה בהזמנה, בטקסט, בהקלטה או בתמונה, מגיעה למק״ט בקטלוג שלכם.</span></a></li>
+        <li><a href="solutions/importers-distributors/">אוטומציית הזמנות למפיצים ויבואנים<span>מספר וואטסאפ מרכזי אחד, וכל הזמנה משויכת למפיץ האחראי.</span></a></li>
+      </ul>
+    </section>
   </article>
 </main>
 
@@ -258,8 +278,32 @@
   © 2026 OrdexAI ·
   <a href="index.html">דף הבית</a> ·
   <a href="index.html#faq">שאלות נפוצות</a> ·
+  <a href="solutions/">פתרונות</a> ·
+  <a href="guides/">מרכז ידע</a> ·
   <a href="privacy-policy.html">מדיניות פרטיות</a> ·
   <a href="accessibility.html">הצהרת נגישות</a>
 </footer>
+<!-- build-content:a11y -->
+<!-- Accessibility widget (IS 5568 / WCAG AA) -->
+<div class="a11y" role="region" aria-label="נגישות">
+  <button type="button" class="a11y-toggle" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><span aria-hidden="true">♿</span></button>
+  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="הגדרות נגישות" hidden>
+    <div class="a11y-title">נגישות</div>
+    <div class="a11y-row">
+      <span>גודל טקסט</span>
+      <div class="a11y-btns">
+        <button type="button" data-a11y="font-dec" aria-label="הקטנת טקסט">A−</button>
+        <button type="button" data-a11y="font-reset" aria-label="איפוס גודל הטקסט">A</button>
+        <button type="button" data-a11y="font-inc" aria-label="הגדלת טקסט">A+</button>
+      </div>
+    </div>
+    <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false">עצירת אנימציות</button>
+    <button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
+    <a class="a11y-opt" href="/accessibility.html">הצהרת נגישות</a>
+    <button type="button" class="a11y-opt a11y-reset" data-a11y="reset">איפוס הגדרות</button>
+  </div>
+</div>
+<!-- /build-content:a11y -->
 </body>
 </html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Built by _tools/build-content.js from _content/solutions/sku-matching.md. Edit the Markdown file, then run: node _tools/build-content.js -->
+  <title>התאמת מק״טים אוטומטית להזמנות מוואטסאפ: טקסט, הקלטה ותמונה | OrdexAI</title>
+  <meta name="description" content="הלקוח כותב בקיצורים, מקליט או מצלם רשימה. OrdexAI מתאימה כל שורה למק״ט בקטלוג שלכם, ושואלת כשהיא לא בטוחה במקום לנחש.">
+  <meta name="theme-color" content="#0c3b2b">
+  <link rel="canonical" href="https://www.ordexai.com/solutions/sku-matching/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OrdexAI">
+  <meta property="og:url" content="https://www.ordexai.com/solutions/sku-matching/">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="התאמת מק״טים אוטומטית להזמנות מוואטסאפ: בטקסט, בהקלטה ובתמונה">
+  <meta property="og:description" content="הלקוח כותב בקיצורים, מקליט או מצלם רשימה. OrdexAI מתאימה כל שורה למק״ט בקטלוג שלכם, ושואלת כשהיא לא בטוחה במקום לנחש.">
+  <meta property="og:image" content="https://www.ordexai.com/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OrdexAI — ההזמנות שלכם. בוואטסאפ. בלי אפליקציה.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "OrdexAI",
+            "item": "https://www.ordexai.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "פתרונות",
+            "item": "https://www.ordexai.com/solutions/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "התאמת מק״טים אוטומטית",
+            "item": "https://www.ordexai.com/solutions/sku-matching/"
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.ordexai.com/solutions/sku-matching/#service",
+        "name": "התאמת מק״טים אוטומטית",
+        "serviceType": "התאמה אוטומטית של פריטים בהזמנות וואטסאפ למק״טים בקטלוג",
+        "description": "הלקוח כותב בקיצורים, מקליט או מצלם רשימה. OrdexAI מתאימה כל שורה למק״ט בקטלוג שלכם, ושואלת כשהיא לא בטוחה במקום לנחש.",
+        "url": "https://www.ordexai.com/solutions/sku-matching/",
+        "inLanguage": "he",
+        "areaServed": "IL",
+        "provider": {
+          "@id": "https://www.ordexai.com/#organization"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "מפיצים, יבואנים וספקים סיטונאיים"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/content.css">
+  <script src="/assets/content.js" defer></script>
+</head>
+<body class="cp cp-solution">
+<a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+<header class="cp-top">
+  <div class="cp-top-in">
+    <a class="cp-logo" href="/" aria-label="OrdexAI, לדף הבית"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="66" height="41"></a>
+    <nav class="cp-nav" aria-label="ניווט ראשי">
+      <a href="/solutions/" aria-current="true">פתרונות</a>
+      <a href="/integrations/">חיבור למערכות</a>
+      <a href="/guides/">מרכז ידע</a>
+      <a href="/">דף הבית</a>
+    </nav>
+    <a class="cp-cta" href="https://wa.me/972556654664?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%A2%D7%9C%20%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%94%D7%9E%D7%A7%D7%B4%D7%98%D7%99%D7%9D%20%D7%94%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%98%D7%99%D7%AA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%90%D7%95%D7%AA%20%D7%90%D7%99%D7%9A%20%D7%96%D7%94%20%D7%A2%D7%95%D7%91%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%98%D7%9C%D7%95%D7%92%20%D7%A9%D7%9C%D7%A0%D7%95" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.625a.75.75 0 00.921.921l5.772-1.466A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg><span class="l">דברו איתנו בוואטסאפ</span><span class="s">וואטסאפ</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="cp-hero">
+    <div class="cp-wrap">
+      <nav class="cp-crumbs" aria-label="פירורי לחם"><ol><li><a href="/">OrdexAI</a></li><li><a href="/solutions/">פתרונות</a></li><li><span aria-current="page">התאמת מק״טים אוטומטית</span></li></ol></nav>
+      <div class="cp-kicker">יכולת: התאמת מק״טים</div>
+      <h1>התאמת מק״טים אוטומטית להזמנות מוואטסאפ: בטקסט, בהקלטה ובתמונה</h1>
+      <p class="cp-lead">הלקוח כותב &quot;קר׳&quot; במקום קרטון, קורא למוצר בכינוי משלו או מצלם רשימה בכתב יד. OrdexAI מתאימה כל שורה למק״ט בקטלוג שלכם, וכשהיא לא בטוחה היא שואלת את הלקוח במקום לנחש.</p>
+      
+      <div class="cp-hero-cta">
+        <a class="cp-btn cp-btn-wa cp-btn-lg" href="https://wa.me/972556654664?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%A2%D7%9C%20%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%94%D7%9E%D7%A7%D7%B4%D7%98%D7%99%D7%9D%20%D7%94%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%98%D7%99%D7%AA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%90%D7%95%D7%AA%20%D7%90%D7%99%D7%9A%20%D7%96%D7%94%20%D7%A2%D7%95%D7%91%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%98%D7%9C%D7%95%D7%92%20%D7%A9%D7%9C%D7%A0%D7%95" target="_blank" rel="noopener noreferrer">לבדיקה על הקטלוג שלכם</a>
+        <a class="cp-btn cp-btn-ghost cp-btn-lg" href="#contact">השאירו פרטים</a>
+      </div>
+    </div>
+  </section>
+  <section class="cp-sec cp-b-problem" id="problem" aria-labelledby="problem-h">
+    <div class="cp-wrap">
+      <h2 id="problem-h">למה ההתאמה הידנית לוקחת כל כך הרבה זמן</h2>
+<p>הזמנה בוואטסאפ נכתבת בשפה של הלקוח, לא בשפה של הקטלוג. מי שמקליד אותה צריך לתרגם כל שורה:</p>
+<ul><li><strong>כינויים וקיצורים.</strong> &quot;המגש הכסוף הגדול&quot;, &quot;קר׳&quot;, &quot;ש׳ גופיה&quot;. כל לקוח והשפה שלו.</li><li><strong>וריאציות.</strong> אותו מוצר בכמה גדלים, צבעים ומארזים, עם מק״ט שונה לכל אחד.</li><li><strong>יחידות.</strong> &quot;2 כוסות&quot; יכול להיות שתי יחידות, שני שרוולים או שני קרטונים.</li><li><strong>הקלטות ותמונות.</strong> הודעה קולית בזמן נהיגה או צילום של רשימה בכתב יד צריך קודם לפענח.</li></ul>
+<p>וכל טעות במק״ט עולה בהמשך: משלוח שגוי, החזרה, תעודת זיכוי ולקוח לא מרוצה.</p>
+    </div>
+  </section>
+  <section class="cp-sec cp-b-example cp-sec-tint" id="example" aria-labelledby="example-h">
+    <div class="cp-wrap cp-wrap-wide">
+      <h2 id="example-h">דוגמה: הזמנה של בית קפה מספק חד פעמי ואריזות</h2>
+<figure class="ex" aria-label="דוגמה: מהודעת וואטסאפ להזמנה מאושרת">
+  <div class="ex-chat"><div class="ex-head"><span class="ex-av" aria-hidden="true">ק</span><b>קפה שדרות</b></div><div class="ex-wall"><div class="ex-msg in"><p>היי, צריך למחר 2 קר׳ כוסות 8 עם מכסים, 5 חב׳ ש׳ גופיה גדולות ו-3 מהמגש הכסוף הגדול</p><span class="ex-t">07:48</span></div><div class="ex-msg out"><p>מכסים לכוס 8 אונקיות: כמה קרטונים?</p><div class="ex-btns"><span>2 קרטונים</span><span>קרטון אחד</span></div></div><div class="ex-msg in ex-pick"><p>2 קרטונים</p></div></div></div>
+  <div class="ex-side">
+    <div class="ex-step">מה OrdexAI זיהתה</div>
+    <div class="ex-tbl" tabindex="0" role="region" aria-label="השורות שזוהו בהזמנה"><table><thead><tr><th scope="col">מה נכתב</th><th scope="col">פריט בקטלוג</th><th scope="col">מק״ט</th><th scope="col">כמות</th></tr></thead><tbody>
+<tr><td>2 קר׳ כוסות 8</td><td>כוס נייר 8 אונ׳ לבנה, קרטון 1,000</td><td dir="ltr" class="ex-sku">HP-0810</td><td>2 קרטונים</td></tr>
+<tr><td>עם מכסים</td><td>מכסה לכוס 8 אונ׳, קרטון 1,000 <span class="ex-tag">אושר בכפתור</span></td><td dir="ltr" class="ex-sku">HP-0815</td><td>2 קרטונים</td></tr>
+<tr><td>5 חב׳ ש׳ גופיה גדולות</td><td>שקית גופיה 50×60, חבילה 100 יח׳</td><td dir="ltr" class="ex-sku">HP-2260</td><td>5 חבילות</td></tr>
+<tr><td>3 מהמגש הכסוף הגדול</td><td>מגש אלומיניום מס׳ 3, שרוול 100 יח׳ <span class="ex-tag">כינוי שמור ללקוח</span></td><td dir="ltr" class="ex-sku">HP-3103</td><td>3 שרוולים</td></tr>
+    </tbody></table></div>
+    <div class="ex-result"><span aria-hidden="true">✓</span><p>הלקוח קיבל סיכום של ארבע שורות ואישר. ההזמנה מוכנה להמשך טיפול, עם מק״ט לכל שורה.</p></div>
+  </div>
+  <figcaption><p class="ex-note">שמות הלקוח, המוצרים והמק״טים בדוגמה בדויים.</p></figcaption>
+</figure>
+    </div>
+  </section>
+  <section class="cp-sec cp-b-how" id="how" aria-labelledby="how-h">
+    <div class="cp-wrap">
+      <h2 id="how-h">איך זה עובד</h2>
+<ol class="cp-steps"><li><strong>קריאת ההודעה.</strong> טקסט נקרא כמו שהוא, הקלטה מתומללת ותמונה של רשימה מפוענחת. גם הזמנה שמתפזרת על כמה הודעות מתחברת להזמנה אחת.</li><li><strong>פירוק לשורות.</strong> לכל שורה: מה המוצר, כמה ובאיזו יחידה.</li><li><strong>התאמה לקטלוג שלכם.</strong> כל שורה מותאמת למק״ט מתוך הקטלוג שהגדרתם, כולל הכינויים שהלקוח כבר השתמש בהם בעבר.</li><li><strong>אישור הלקוח.</strong> כשיש ספק הלקוח נשאל עם כפתורי בחירה. בסוף הוא מקבל סיכום, ורק הזמנה מאושרת ממשיכה הלאה.</li></ol>
+    </div>
+  </section>
+  <section class="cp-sec cp-b-requirements cp-sec-tint" id="requirements" aria-labelledby="requirements-h">
+    <div class="cp-wrap">
+      <h2 id="requirements-h">מה נדרש מכם</h2>
+<ul><li>קטלוג עם מק״ט, שם מוצר ויחידת מכירה לכל פריט, מתוך מערכת ה-ERP או בקובץ Excel.</li><li>אם יש לכם רשימה של כינויים נפוצים או מספרי פריט של לקוחות, היא מקצרת את תקופת הלמידה. לא חובה.</li></ul>
+    </div>
+  </section>
+  <section class="cp-sec cp-b-exceptions" id="exceptions" aria-labelledby="exceptions-h">
+    <div class="cp-wrap">
+      <h2 id="exceptions-h">כשמשהו לא מסתדר</h2>
+<ul><li><strong>פריט שלא נמצא בקטלוג.</strong> OrdexAI לא ממציאה מק״ט. השורה מסומנת, הלקוח נשאל למה התכוון, ואם עדיין אין התאמה, השורה נשארת פתוחה לטיפול שלכם.</li><li><strong>שני מוצרים דומים.</strong> כשיש יותר מהתאמה סבירה אחת, הלקוח בוחר בכפתור. האפשרויות שמוצגות לו לקוחות רק מהקטלוג שלכם.</li><li><strong>כמות או יחידה לא ברורות.</strong> &quot;2 כוסות&quot; לא הופך לשני קרטונים בלי שאלה.</li><li><strong>שאלה במקום הזמנה.</strong> כשהלקוח שואל על מלאי, מחיר או מועד אספקה, הוא לא מקבל תשובה מומצאת. המחיר נקבע תמיד במערכת שלכם.</li></ul>
+    </div>
+  </section>
+  <section class="cp-sec cp-b-faq cp-sec-tint" id="faq" aria-labelledby="faq-h">
+    <div class="cp-wrap">
+      <h2 id="faq-h">שאלות נפוצות</h2>
+<div class="cp-faq"><details><summary>איך המערכת לומדת את הכינויים של כל לקוח?</summary><div class="cp-ans"><p>כשלקוח משתמש בכינוי ומאשר את ההתאמה, הכינוי נשמר ללקוח הזה. בפעם הבאה שהוא כותב &quot;המגש הכסוף הגדול&quot;, ההתאמה כבר מוכרת.</p></div></details><details><summary>מה קורה כשבקטלוג יש מוצרים עם שמות כמעט זהים?</summary><div class="cp-ans"><p>המערכת לא בוחרת ביניהם לבד. היא מציגה ללקוח את האפשרויות הרלוונטיות כפתורי בחירה, והתשובה שלו קובעת.</p></div></details><details><summary>הלקוח שולח הקלטה ארוכה או כמה הודעות ברצף. זה עובד?</summary><div class="cp-ans"><p>כן. ההודעות מתחברות להזמנה אחת, וההקלטה מתומללת ומפורקת לשורות כמו טקסט רגיל. הלקוח מקבל סיכום אחד לאישור.</p></div></details><details><summary>מה קורה כשמוסיפים מוצר חדש לקטלוג?</summary><div class="cp-ans"><p>ההתאמה נעשית מול הקטלוג שהגדרתם, ולכן מוצר שנוסף אליו יכול להופיע בהזמנות הבאות. אם הקטלוג מגיע ממערכת ה-ERP, היא נשארת המקור.</p></div></details></div>    </div>
+  </section>
+
+  <section class="cp-sec cp-reading" id="reading" aria-labelledby="reading-h">
+    <div class="cp-wrap">
+      <h2 id="reading-h">קריאה נוספת</h2>
+      <div class="cp-cards"><a class="cp-card" href="/guides/sap-master-data-whatsapp-orders/"><span class="cp-card-k">מאמר: SAP ולוגיסטיקה</span><strong>הזמנות מוואטסאפ ו-SAP: מה לבדוק בנתוני האב</strong><span class="cp-card-d">שבע בדיקות בנתוני האב ב-SAP שכדאי לעשות לפני שמחברים ערוץ הזמנות חדש.</span></a><a class="cp-card" href="/guides/whatsapp-order-sku-errors/"><span class="cp-card-k">מאמר: מק״טים</span><strong>טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן</strong><span class="cp-card-d">כינויים, יחידות, וריאציות, מוצרים חלופיים וכתב יד, ומה עושים עם כל אחד מהם.</span></a><a class="cp-card" href="/whatsapp-orders-guide.html"><span class="cp-card-k">מדריך</span><strong>איך מפסיקים להקליד הזמנות מוואטסאפ: 3 דרכים למפיצים</strong><span class="cp-card-d">קטלוג בלינק, הקטלוג של WhatsApp Business או AI שקורא את ההודעות: מה כל דרך דורשת מהלקוחות, ומתי כל אחת מתאימה.</span></a><a class="cp-card" href="/solutions/importers-distributors/"><span class="cp-card-k">פתרון לפי סוג עסק</span><strong>אוטומציית הזמנות למפיצים ויבואנים</strong><span class="cp-card-d">מספר וואטסאפ מרכזי אחד לכל הלקוחות. כל הזמנה משויכת למפיץ האחראי ומאושרת על ידי הלקוח.</span></a></div>
+    </div>
+  </section>
+<section class="cp-contact" id="contact" aria-labelledby="contact-h">
+  <div class="cp-wrap">
+    <h2 id="contact-h">רוצים לראות את זה על הקטלוג שלכם?</h2>
+    <p class="cp-contact-sub">שלחו לנו בוואטסאפ כמה הזמנות אמיתיות, ונראה לכם איך כל שורה מגיעה למק״ט.</p>
+    <a class="cp-btn cp-btn-wa cp-btn-lg" href="https://wa.me/972556654664?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%A2%D7%9C%20%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%94%D7%9E%D7%A7%D7%B4%D7%98%D7%99%D7%9D%20%D7%94%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%98%D7%99%D7%AA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%90%D7%95%D7%AA%20%D7%90%D7%99%D7%9A%20%D7%96%D7%94%20%D7%A2%D7%95%D7%91%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%98%D7%9C%D7%95%D7%92%20%D7%A9%D7%9C%D7%A0%D7%95" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.625a.75.75 0 00.921.921l5.772-1.466A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>דברו איתנו בוואטסאפ</a>
+    <div class="cp-or" aria-hidden="true"><span>או</span></div>
+    <!-- Short form: submits to info@ordexai.com via FormSubmit (assets/content.js), no third-party script -->
+    <form class="cp-form" id="contactForm" novalidate>
+      <input type="hidden" name="_subject" value="פנייה מאתר OrdexAI: התאמת מק״טים אוטומטית">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="page" value="התאמת מק״טים אוטומטית (/solutions/sku-matching/)">
+      <input type="text" name="_honey" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="cp-form-intro">לא נוח לדבר עכשיו? השאירו פרטים ונחזור אליכם.</p>
+      <div class="cp-form-row">
+        <div class="cp-field">
+          <label for="cf-name">שם מלא <span class="req">*</span></label>
+          <input id="cf-name" name="name" type="text" required autocomplete="name">
+        </div>
+        <div class="cp-field">
+          <label for="cf-business">שם העסק</label>
+          <input id="cf-business" name="business" type="text" autocomplete="organization">
+        </div>
+        <div class="cp-field">
+          <label for="cf-phone">טלפון/וואטסאפ <span class="req">*</span></label>
+          <input id="cf-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="050-000-0000">
+        </div>
+      </div>
+      <div class="cp-form-foot">
+        <label class="cp-consent">
+          <input type="checkbox" id="cf-privacy" name="privacy_consent" required value="אישר/ה את מדיניות הפרטיות">
+          <span>קראתי ואני מסכים/ה ל<a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a> <span class="req">*</span></span>
+        </label>
+        <button type="submit" class="cp-btn cp-btn-wa" id="cf-submit">דברו איתי</button>
+      </div>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      <p class="cp-privacy">הפרטים ישמשו רק כדי לחזור אליכם, ולא יועברו לצד שלישי לצורכי שיווק. פרטים נוספים ב<a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="cp-foot">
+  <div class="cp-foot-in">
+    <a href="/" aria-label="OrdexAI, לדף הבית"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="74" height="46"></a>
+    <nav aria-label="ניווט תחתון">
+      <a href="/">דף הבית</a><a href="/solutions/">פתרונות</a><a href="/integrations/">חיבור למערכות</a><a href="/guides/">מרכז ידע</a><a href="/privacy-policy.html">מדיניות פרטיות</a><a href="/accessibility.html">הצהרת נגישות</a>
+    </nav>
+    
+    <p class="cp-legal">© 2026 OrdexAI. כל הזכויות שמורות. OrdexAI מופעל על ידי לישי שמעון בן שושן.</p>
+  </div>
+</footer>
+<!-- Accessibility widget (IS 5568 / WCAG AA) -->
+<div class="a11y" role="region" aria-label="נגישות">
+  <button type="button" class="a11y-toggle" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><span aria-hidden="true">♿</span></button>
+  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="הגדרות נגישות" hidden>
+    <div class="a11y-title">נגישות</div>
+    <div class="a11y-row">
+      <span>גודל טקסט</span>
+      <div class="a11y-btns">
+        <button type="button" data-a11y="font-dec" aria-label="הקטנת טקסט">A−</button>
+        <button type="button" data-a11y="font-reset" aria-label="איפוס גודל הטקסט">A</button>
+        <button type="button" data-a11y="font-inc" aria-label="הגדלת טקסט">A+</button>
+      </div>
+    </div>
+    <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false">עצירת אנימציות</button>
+    <button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
+    <a class="a11y-opt" href="/accessibility.html">הצהרת נגישות</a>
+    <button type="button" class="a11y-opt a11y-reset" data-a11y="reset">איפוס הגדרות</button>
+  </div>
+</div>
+</body>
+</html>

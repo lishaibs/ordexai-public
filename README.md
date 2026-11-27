@@ -10,15 +10,17 @@ Static GitHub Pages site served at **`www.ordexai.com`** (repo `lishaibs/ordexai
 | `en/index.html` | English home page (US spelling), no film for now. **Generated from `index.html`** by `node _tools/build-langs.js` |
 | `es/index.html` | Spanish (Rioplatense, voseo) home page, for Spanish speakers anywhere; no country names in the copy. **Generated from `index.html`** by `node _tools/build-langs.js` |
 | `es/accesibilidad.html` | Spanish accessibility statement |
-| `es/privacidad.html` | Spanish privacy policy (contact form + service; Argentina, Uruguay, EU/Spain, Mexico, Chile, Colombia, Peru). AI-drafted: lawyer review pending |
+| `es/privacidad.html` | Spanish privacy policy (contact form + service; Argentina, Uruguay, EU/Spain, Mexico, Chile, Colombia, Peru) |
 | `privacy-policy.html` | Privacy policy (Privacy Protection Law 1981 + Amendment 13) |
 | `accessibility.html` | Accessibility statement (IS 5568 / WCAG 2.0 AA) |
 | `404.html` | Branded "page not found" (GitHub Pages serves it for any missing path, so its URLs are root-absolute) |
 | `favicon.svg`, `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png` | Browser / home-screen icons (speech-bubble "Ai" mark) |
-| `assets/ordexai-logo.png` | Logo, 400 px wide (the original 762 px / 201 KB master is in `Downloads/assets/`) |
+| `assets/ordexai-logo.png` | Logo, 400 px wide |
 | `assets/og-image.jpg` | 1200×630 link-preview image for WhatsApp, LinkedIn, Facebook and X |
 | `assets/ordexai-icon-512.png` | Square logo for search engines (structured data) |
-| `robots.txt`, `sitemap.xml` | Crawl hints; the sitemap lists both language versions of the home page |
+| `robots.txt`, `sitemap.xml` | Crawl hints; the sitemap lists every language version of the home page, and `build-content.js` adds the content pages |
+| `solutions/`, `integrations/`, `guides/` | Content pages (Hebrew only). **Generated** from `_content/**/*.md` by `node _tools/build-content.js`; see *Content pages* below |
+| `assets/content.css`, `assets/content.js` | Shared style, accessibility widget and contact form for the content pages (the guide loads them for the widget) |
 | `CNAME` | Custom domain → `www.ordexai.com` (do not change without updating DNS) |
 | `_tools/faq-jsonld.js` | Regenerates the home page structured data from the visible FAQ. Not published (Jekyll skips `_` folders) |
 | `_tools/build-langs.js`, `_tools/lang/en.js`, `_tools/lang/es.js` | Build `en/` and `es/` from `index.html` (same structure, CSS and script; per-language head, Hebrew → target dictionary, UI strings, a11y menu, form, media). Run `node _tools/build-langs.js` after ANY change to `index.html`. The build fails if Hebrew is left anywhere but the language menu, so a new Hebrew string needs an entry in each `lang/*.js` |
@@ -38,7 +40,6 @@ All pages are **self-contained**: inline CSS/JS, no build step, no external runt
 - Wording follows what buyers type ("קליטת הזמנות מוואטסאפ", "לקוחות קבועים", "בלי הקלדה ידנית"), not only slogans.
 - Home page JSON-LD = Organization + WebSite + Service + FAQPage. **After editing the FAQ text, run `node _tools/faq-jsonld.js`** so the FAQ markup matches the page. Add `sameAs` profile links in that script once LinkedIn/G2/YouTube pages exist.
 - The guide page carries Article + BreadcrumbList JSON-LD and is listed in `sitemap.xml`.
-- Off-site steps (Search Console, Bing, profiles, reviews) are in the owner's step-by-step guide doc.
 
 ## Deploy (GitHub Pages)
 1. Push these files to the root of the ordexai.com Pages repo (`main` branch).
@@ -46,4 +47,23 @@ All pages are **self-contained**: inline CSS/JS, no build step, no external runt
 3. Custom domain is handled by the `CNAME` file (`www.ordexai.com`); the `www` DNS CNAME record already points to GitHub Pages. Keep "Enforce HTTPS" on.
 
 ## Editing
-Edit the `.html` files directly. The `*.dc.html` design-tool exports in `Downloads/` are **source only** — they depend on a runtime (`support.js`, `_ds/_ds_bundle.js`) and Cloudflare email-protection that do **not** work on GitHub Pages. Do not deploy them.
+Edit the hand-written `.html` files directly. Do not edit the generated pages (`en/`, `es/index.html`, `solutions/`, `integrations/`, `guides/`): change their source and rebuild.
+
+## Content pages (solutions, integrations, knowledge center)
+Static pages built from Markdown, no CMS and no server:
+
+```
+node _tools/build-content.js            # build the pages and update sitemap.xml
+node _tools/build-content.js --check    # run the checks only
+node _tools/build-content.js --out ../preview --extra ../drafts   # local preview, with drafts kept outside the repo
+```
+
+- **Sources:** `_content/<area>/<slug>.md` → `/<area>/<slug>/`; `index.md` is the area's hub page. Areas: `solutions/` (by audience and capability), `integrations/` (ERP systems), `guides/` (knowledge center). The existing `whatsapp-orders-guide.html` keeps its address and is listed in the knowledge center from `_tools/content/config.js`.
+- **Templates:** `_templates/` (head, header, footer, a11y, contact, solution, article, hub). Settings (author, status wording) are in `_tools/content/config.js`.
+- **Solution pages** follow the 10-block template: sections are `## Heading {#problem}`, `{#example}`, `{#how}`, `{#erp-fit}` (integration pages only), `{#requirements}`, `{#exceptions}`, `{#faq}` (3–5 `### questions`). The hero, further reading and contact blocks are built from the front matter. The example block is a ```` ```example ```` fence (see `_tools/content/markdown.js`).
+- **Integration pages** need `system` and `status` (`live`, `onboarding` or `file`; no default, start with `onboarding`). Only `live`, after an order was created at a real customer, may say the order is received directly in the system; the build blocks that wording on any other page.
+- **Each page** has its own `whatsapp_text`, so leads from each page can be told apart; the form sends the page name in a hidden field.
+- **Blocking checks:** missing required field, broken internal link, orphan page, more than one H1, duplicate title or meta description, meta description outside 25–160 characters, an FAQ question repeated on two pages (the home page included), `draft: true`, integration page without `status`.
+- **Public repo:** `_content/` holds only approved, publishable text. Folders starting with `_` are not published by GitHub Pages but are visible on GitHub, and so are branches and history: drafts, plans and internal notes stay outside the repo.
+- When an integration page goes live, link its chip in the home page's systems list (`#fit`) to it, then run `node _tools/build-langs.js`.
+- The home page's nav and footer links to the content pages are marked `data-he-only`; `build-langs.js` removes them from `en/` and `es/`.

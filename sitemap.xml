@@ -56,4 +56,32 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/privacidad.html"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/privacy-policy.html"/>
   </url>
+  <url>
+    <loc>https://www.ordexai.com/guides/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/guides/whatsapp-order-sku-errors/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/integrations/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/solutions/importers-distributors/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/solutions/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/solutions/sku-matching/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
 </urlset>

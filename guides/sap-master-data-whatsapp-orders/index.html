@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Built by _tools/build-content.js from _content/guides/sap-master-data-whatsapp-orders.md. Edit the Markdown file, then run: node _tools/build-content.js -->
+  <title>הזמנות מוואטסאפ ו-SAP: 7 בדיקות בנתוני האב לפני שמחברים ערוץ הזמנות</title>
+  <meta name="description" content="לפני שמחברים ערוץ הזמנות חדש ל-SAP: שותפים ואתרי אספקה, יחידות מכירה, מספרי פריט של לקוח, תמחור, מועדי אספקה, חסימות ומקור ההזמנה.">
+  <meta name="theme-color" content="#0c3b2b">
+  <link rel="canonical" href="https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OrdexAI">
+  <meta property="og:url" content="https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="הזמנות מוואטסאפ ו-SAP: 7 בדיקות בנתוני האב לפני שמחברים ערוץ הזמנות">
+  <meta property="og:description" content="לפני שמחברים ערוץ הזמנות חדש ל-SAP: שותפים ואתרי אספקה, יחידות מכירה, מספרי פריט של לקוח, תמחור, מועדי אספקה, חסימות ומקור ההזמנה.">
+  <meta property="og:image" content="https://www.ordexai.com/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OrdexAI — ההזמנות שלכם. בוואטסאפ. בלי אפליקציה.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/#article",
+        "headline": "הזמנות מוואטסאפ ו-SAP: 7 בדיקות בנתוני האב לפני שמחברים ערוץ הזמנות",
+        "description": "לפני שמחברים ערוץ הזמנות חדש ל-SAP: שותפים ואתרי אספקה, יחידות מכירה, מספרי פריט של לקוח, תמחור, מועדי אספקה, חסימות ומקור ההזמנה.",
+        "inLanguage": "he",
+        "datePublished": "2026-11-27",
+        "dateModified": "2026-11-27",
+        "image": "https://www.ordexai.com/assets/og-image.jpg",
+        "mainEntityOfPage": "https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/",
+        "author": {
+          "@type": "Person",
+          "name": "לישי בן שושן",
+          "jobTitle": "יועץ לוגיסטיקה ומערכות SAP",
+          "worksFor": {
+            "@id": "https://www.ordexai.com/#organization"
+          }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.ordexai.com/#organization",
+          "name": "OrdexAI",
+          "url": "https://www.ordexai.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.ordexai.com/assets/ordexai-icon-512.png"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "OrdexAI",
+            "item": "https://www.ordexai.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "מרכז ידע",
+            "item": "https://www.ordexai.com/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "הזמנות מוואטסאפ ו-SAP: מה לבדוק בנתוני האב",
+            "item": "https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/content.css">
+  <script src="/assets/content.js" defer></script>
+</head>
+<body class="cp cp-article">
+<a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+<header class="cp-top">
+  <div class="cp-top-in">
+    <a class="cp-logo" href="/" aria-label="OrdexAI, לדף הבית"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="66" height="41"></a>
+    <nav class="cp-nav" aria-label="ניווט ראשי">
+      <a href="/solutions/">פתרונות</a>
+      <a href="/integrations/">חיבור למערכות</a>
+      <a href="/guides/" aria-current="true">מרכז ידע</a>
+      <a href="/">דף הבית</a>
+    </nav>
+    <a class="cp-cta" href="https://wa.me/972556654664?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%90%D7%9E%D7%A8%20%D7%A2%D7%9C%20SAP%20%D7%95%D7%A0%D7%AA%D7%95%D7%A0%D7%99%20%D7%90%D7%91%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%97%D7%99%D7%91%D7%95%D7%A8%20%D7%90%D7%A6%D7%9C%D7%A0%D7%95" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.625a.75.75 0 00.921.921l5.772-1.466A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg><span class="l">דברו איתנו בוואטסאפ</span><span class="s">וואטסאפ</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <article class="cp-art">
+    <header class="cp-art-head">
+      <nav class="cp-crumbs" aria-label="פירורי לחם"><ol><li><a href="/">OrdexAI</a></li><li><a href="/guides/">מרכז ידע</a></li><li><span aria-current="page">הזמנות מוואטסאפ ו-SAP: מה לבדוק בנתוני האב</span></li></ol></nav>
+      <div class="cp-kicker">מאמר: SAP ולוגיסטיקה</div>
+      <h1>הזמנות מוואטסאפ ו-SAP: 7 בדיקות בנתוני האב לפני שמחברים ערוץ הזמנות</h1>
+      <p class="cp-lead">ערוץ הזמנות חדש לא שובר את SAP. הוא חושף את מה שכבר היה חסר בנתוני האב. אלה שבע הבדיקות שכדאי לעשות לפני שהזמנה ראשונה מוואטסאפ מגיעה למערכת.</p>
+      <p class="cp-byline">מאת <strong>לישי בן שושן</strong> · פורסם בנובמבר 2026 · קריאה של כ-3 דקות</p>
+    </header>
+    <nav class="cp-toc" aria-label="תוכן המאמר"><strong>במאמר</strong><ul><li><a href="#why">למה דווקא נתוני האב</a></li><li><a href="#partners">1. מי הלקוח ולאן שולחים</a></li><li><a href="#uom">2. יחידות מכירה והמרות</a></li><li><a href="#cmir">3. מספרי פריט של הלקוח</a></li><li><a href="#pricing">4. המחיר נקבע ב-SAP</a></li><li><a href="#delivery">5. מועדי אספקה ושעת הסגירה</a></li><li><a href="#blocks">6. חסימות ופריטים לא פעילים</a></li><li><a href="#source">7. לסמן מאיפה ההזמנה הגיעה</a></li><li><a href="#b1">ואם אתם עובדים עם SAP Business One</a></li><li><a href="#start">איך מתחילים בלי לעצור את העבודה</a></li></ul></nav>
+    <div class="cp-prose">
+<h2 id="why">למה דווקא נתוני האב</h2>
+<p>כשמקלידים הזמנה ידנית, העובד משלים בראש את מה שחסר במערכת: הוא יודע שהלקוח מתכוון לסניף בחיפה, שהמוצר נמכר בקרטונים, ושלקוח מסוים חסום עד שיסדיר תשלום. ערוץ הזמנות אוטומטי לא יכול להשלים בראש. הוא עובד רק עם מה שמוגדר במערכת.</p>
+<p>לכן הבדיקות כאן נכונות לכל ערוץ הזמנות חדש, לא רק לוואטסאפ: פורטל B2B, EDI או דף הזמנה. המונחים הם של SAP ERP ו-S/4HANA, ובסוף יש הערה למי שעובד עם SAP Business One.</p>
+<h2 id="partners">1. מי הלקוח ולאן שולחים</h2>
+<p>מספר הטלפון ששולח את ההזמנה צריך להוביל ללקוח מזמין (Sold-to) אחד, ולאתר אספקה (Ship-to) הנכון. ברשת עם כמה סניפים זה לא מובן מאליו.</p>
+<p><strong>לבדוק:</strong> שלכל סניף שמזמין בנפרד מוגדר אתר אספקה משלו בפונקציות השותף, ושברור מי מבין אנשי הקשר רשאי להזמין לאיזה סניף.</p>
+<h2 id="uom">2. יחידות מכירה והמרות</h2>
+<p>בכרטיס החומר מוגדרות יחידת הבסיס, יחידת המכירה ויחידות חלופיות עם יחסי המרה. אם הלקוח מזמין בקרטונים והחומר מוגדר רק ביחידות, הכמות תיכנס לא נכון או תיעצר.</p>
+<p><strong>לבדוק:</strong> שלכל פריט שנמכר בערוץ מוגדרות כל היחידות שבהן לקוחות מזמינים בפועל (יחידה, שרוול, קרטון, משטח), עם המרה נכונה.</p>
+<h2 id="cmir">3. מספרי פריט של הלקוח</h2>
+<p>ל-SAP יש מקום מובנה לשפה של הלקוח: רשומת מידע לקוח-חומר (Customer-Material Info Record, טרנזקציה VD51). היא מקשרת את מספר הפריט או התיאור של הלקוח לחומר שלכם.</p>
+<p><strong>לבדוק:</strong> אם יש לכם לקוחות גדולים שמזמינים לפי מספרים משלהם, האם הרשומות האלה מתוחזקות. זה המקור הטוב ביותר להתאמה אוטומטית, וחבל להתחיל מאפס.</p>
+<h2 id="pricing">4. המחיר נקבע ב-SAP</h2>
+<p>ערוץ ההזמנות לא אמור לשלוח מחירים. המחיר צריך להיקבע בהזמנה עצמה, לפי רשומות התנאים ונוהל התמחור שכבר מוגדרים אצלכם.</p>
+<p><strong>לבדוק:</strong> שלכל שילוב של לקוח ופריט בערוץ יש מחיר תקף בתאריך ההזמנה. הזמנה בלי מחיר תיעצר, וזה עדיף בהרבה על הזמנה עם מחיר שגוי.</p>
+<h2 id="delivery">5. מועדי אספקה ושעת הסגירה</h2>
+<p>הלקוח כותב &quot;למחר&quot;. SAP צריך לדעת מה זה &quot;מחר&quot; עבור הלקוח הזה: מסלול, ימי חלוקה, לוח שנה של המפעל וזמני ליקוט.</p>
+<p><strong>לבדוק:</strong> ששעת הסגירה של ערוץ ההזמנות תואמת את גלי הליקוט במחסן, ושתאריך האספקה המבוקש בהזמנה מחושב לפי ימי החלוקה של אותו לקוח.</p>
+<h2 id="blocks">6. חסימות ופריטים לא פעילים</h2>
+<p>חסימת אשראי, לקוח חסום להזמנות, חומר שסומן כלא פעיל להפצה. בהקלדה ידנית העובד יודע לעצור. בערוץ אוטומטי צריך להחליט מראש מה קורה.</p>
+<p><strong>לבדוק:</strong> שהחסימות מוגדרות במערכת ולא רק &quot;ידועות&quot;, ושיש אחראי שמטפל בהזמנה שנעצרה. ההחלטה נשארת ב-SAP, לא בערוץ ההזמנות.</p>
+<h2 id="source">7. לסמן מאיפה ההזמנה הגיעה</h2>
+<p>כדי למדוד את הערוץ החדש צריך לדעת אילו הזמנות הגיעו ממנו. אפשר להשתמש בשדה סוג הזמנת הרכש (Purchase Order Type) בכותרת ההזמנה, או בסוג מסמך מכירה ייעודי.</p>
+<p><strong>לבדוק:</strong> שיש ערך אחד וקבוע לערוץ, ושהוא מופיע בדוחות. כך אפשר לראות אחרי חודש כמה הזמנות עברו בערוץ, כמה נעצרו ולמה.</p>
+<h2 id="b1">ואם אתם עובדים עם SAP Business One</h2>
+<p>אותן בדיקות, במונחים אחרים: אתרי אספקה מוגדרים בכרטיס השותף העסקי, יחידות המכירה בקבוצות יחידות מידה, מספרי הפריט של הלקוח במספרי קטלוג של שותף עסקי (BP Catalog Numbers), והמחיר ברשימות המחירים ובמחירים מיוחדים.</p>
+<h2 id="start">איך מתחילים בלי לעצור את העבודה</h2>
+<p>לא צריך לסדר את כל נתוני האב לפני שמתחילים. בוחרים קבוצה קטנה של לקוחות ופריטים, בודקים עליהם את שבע הנקודות, ומתחילים איתם. כל הזמנה שנעצרת מלמדת מה עוד חסר.</p>
+<p>התהליך המלא, כולל בדיקות ההתאמה לפני העלייה לאוויר, מתואר בעמוד <a href="/integrations/">החיבור למערכות שלכם</a>. ההתאמה בין מה שהלקוח כותב למק״ט מוסברת בעמוד <a href="/solutions/sku-matching/">התאמת מק״טים אוטומטית</a>, ועל הטעויות הנפוצות בדרך כתבנו ב<a href="/guides/whatsapp-order-sku-errors/">טעויות מק״ט בהזמנות מוואטסאפ</a>.</p>
+    </div>
+    <aside class="cp-author" aria-label="על הכותב"><div class="cp-author-av" aria-hidden="true">ל</div><div><p class="cp-author-n">לישי בן שושן · יועץ לוגיסטיקה ומערכות SAP</p><p>לישי בן שושן מגיע מעולם הייעוץ הלוגיסטי ומערכות SAP, עם ניסיון בלוגיסטיקה ובהפצה בחברות הגדולות במשק. היום הוא מוביל את OrdexAI, שהופכת הזמנות מוואטסאפ להזמנות מסודרות במערכת.</p></div></aside>
+  </article>
+  <section class="cp-sec cp-reading" id="reading" aria-labelledby="reading-h">
+    <div class="cp-wrap">
+      <h2 id="reading-h">להמשך קריאה</h2>
+      <div class="cp-cards"><a class="cp-card" href="/integrations/"><span class="cp-card-k">החיבור למערכות שלכם</span><strong>חיבור למערכות</strong><span class="cp-card-d">שלושה שלבים לחיבור מאובטח, ומערכת ה-ERP נשארת מקור האמת.</span></a><a class="cp-card" href="/guides/whatsapp-order-sku-errors/"><span class="cp-card-k">מאמר: מק״טים</span><strong>טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן</strong><span class="cp-card-d">כינויים, יחידות, וריאציות, מוצרים חלופיים וכתב יד, ומה עושים עם כל אחד מהם.</span></a></div>
+    </div>
+  </section>
+<section class="cp-contact" id="contact" aria-labelledby="contact-h">
+  <div class="cp-wrap">
+    <h2 id="contact-h">רוצים לראות את זה על ההזמנות שלכם?</h2>
+    <p class="cp-contact-sub">שיחה קצרה בוואטסאפ, ונראה לכם איך הזמנה עוברת מהודעה להזמנה מסודרת.</p>
+    <a class="cp-btn cp-btn-wa cp-btn-lg" href="https://wa.me/972556654664?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%90%D7%9E%D7%A8%20%D7%A2%D7%9C%20SAP%20%D7%95%D7%A0%D7%AA%D7%95%D7%A0%D7%99%20%D7%90%D7%91%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%97%D7%99%D7%91%D7%95%D7%A8%20%D7%90%D7%A6%D7%9C%D7%A0%D7%95" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.625a.75.75 0 00.921.921l5.772-1.466A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>דברו איתנו בוואטסאפ</a>
+    <div class="cp-or" aria-hidden="true"><span>או</span></div>
+    <!-- Short form: submits to info@ordexai.com via FormSubmit (assets/content.js), no third-party script -->
+    <form class="cp-form" id="contactForm" novalidate>
+      <input type="hidden" name="_subject" value="פנייה מאתר OrdexAI: הזמנות מוואטסאפ ו-SAP: מה לבדוק בנתוני האב">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="page" value="הזמנות מוואטסאפ ו-SAP: מה לבדוק בנתוני האב (/guides/sap-master-data-whatsapp-orders/)">
+      <input type="text" name="_honey" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="cp-form-intro">לא נוח לדבר עכשיו? השאירו פרטים ונחזור אליכם.</p>
+      <div class="cp-form-row">
+        <div class="cp-field">
+          <label for="cf-name">שם מלא <span class="req">*</span></label>
+          <input id="cf-name" name="name" type="text" required autocomplete="name">
+        </div>
+        <div class="cp-field">
+          <label for="cf-business">שם העסק</label>
+          <input id="cf-business" name="business" type="text" autocomplete="organization">
+        </div>
+        <div class="cp-field">
+          <label for="cf-phone">טלפון/וואטסאפ <span class="req">*</span></label>
+          <input id="cf-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="050-000-0000">
+        </div>
+      </div>
+      <div class="cp-form-foot">
+        <label class="cp-consent">
+          <input type="checkbox" id="cf-privacy" name="privacy_consent" required value="אישר/ה את מדיניות הפרטיות">
+          <span>קראתי ואני מסכים/ה ל<a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a> <span class="req">*</span></span>
+        </label>
+        <button type="submit" class="cp-btn cp-btn-wa" id="cf-submit">דברו איתי</button>
+      </div>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      <p class="cp-privacy">הפרטים ישמשו רק כדי לחזור אליכם, ולא יועברו לצד שלישי לצורכי שיווק. פרטים נוספים ב<a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="cp-foot">
+  <div class="cp-foot-in">
+    <a href="/" aria-label="OrdexAI, לדף הבית"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="74" height="46"></a>
+    <nav aria-label="ניווט תחתון">
+      <a href="/">דף הבית</a><a href="/solutions/">פתרונות</a><a href="/integrations/">חיבור למערכות</a><a href="/guides/">מרכז ידע</a><a href="/privacy-policy.html">מדיניות פרטיות</a><a href="/accessibility.html">הצהרת נגישות</a>
+    </nav>
+    <p class="cp-tm">שמות המערכות המוזכרים בעמוד הם סימני מסחר של בעליהם. OrdexAI אינה מוצר של בעלי המערכות ואינה קשורה אליהם.</p>
+    <p class="cp-legal">© 2026 OrdexAI. כל הזכויות שמורות. OrdexAI מופעל על ידי לישי שמעון בן שושן.</p>
+  </div>
+</footer>
+<!-- Accessibility widget (IS 5568 / WCAG AA) -->
+<div class="a11y" role="region" aria-label="נגישות">
+  <button type="button" class="a11y-toggle" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><span aria-hidden="true">♿</span></button>
+  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="הגדרות נגישות" hidden>
+    <div class="a11y-title">נגישות</div>
+    <div class="a11y-row">
+      <span>גודל טקסט</span>
+      <div class="a11y-btns">
+        <button type="button" data-a11y="font-dec" aria-label="הקטנת טקסט">A−</button>
+        <button type="button" data-a11y="font-reset" aria-label="איפוס גודל הטקסט">A</button>
+        <button type="button" data-a11y="font-inc" aria-label="הגדלת טקסט">A+</button>
+      </div>
+    </div>
+    <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false">עצירת אנימציות</button>
+    <button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
+    <a class="a11y-opt" href="/accessibility.html">הצהרת נגישות</a>
+    <button type="button" class="a11y-opt a11y-reset" data-a11y="reset">איפוס הגדרות</button>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Built by _tools/build-content.js from _content/guides/whatsapp-order-sku-errors.md. Edit the Markdown file, then run: node _tools/build-content.js -->
+  <title>טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן | OrdexAI</title>
+  <meta name="description" content="למה הזמנות מוואטסאפ מגיעות עם מק״ט שגוי: כינויים, יחידות, וריאציות, מוצרים חלופיים וכתב יד. ואיך בונים תהליך שמונע את הטעויות לפני המשלוח.">
+  <meta name="theme-color" content="#0c3b2b">
+  <link rel="canonical" href="https://www.ordexai.com/guides/whatsapp-order-sku-errors/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OrdexAI">
+  <meta property="og:url" content="https://www.ordexai.com/guides/whatsapp-order-sku-errors/">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן">
+  <meta property="og:description" content="למה הזמנות מוואטסאפ מגיעות עם מק״ט שגוי: כינויים, יחידות, וריאציות, מוצרים חלופיים וכתב יד. ואיך בונים תהליך שמונע את הטעויות לפני המשלוח.">
+  <meta property="og:image" content="https://www.ordexai.com/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OrdexAI — ההזמנות שלכם. בוואטסאפ. בלי אפליקציה.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.ordexai.com/guides/whatsapp-order-sku-errors/#article",
+        "headline": "טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן",
+        "description": "למה הזמנות מוואטסאפ מגיעות עם מק״ט שגוי: כינויים, יחידות, וריאציות, מוצרים חלופיים וכתב יד. ואיך בונים תהליך שמונע את הטעויות לפני המשלוח.",
+        "inLanguage": "he",
+        "datePublished": "2026-11-27",
+        "dateModified": "2026-11-27",
+        "image": "https://www.ordexai.com/assets/og-image.jpg",
+        "mainEntityOfPage": "https://www.ordexai.com/guides/whatsapp-order-sku-errors/",
+        "author": {
+          "@type": "Person",
+          "name": "לישי בן שושן",
+          "jobTitle": "יועץ לוגיסטיקה ומערכות SAP",
+          "worksFor": {
+            "@id": "https://www.ordexai.com/#organization"
+          }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.ordexai.com/#organization",
+          "name": "OrdexAI",
+          "url": "https://www.ordexai.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.ordexai.com/assets/ordexai-icon-512.png"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "OrdexAI",
+            "item": "https://www.ordexai.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "מרכז ידע",
+            "item": "https://www.ordexai.com/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן",
+            "item": "https://www.ordexai.com/guides/whatsapp-order-sku-errors/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/content.css">
+  <script src="/assets/content.js" defer></script>
+</head>
+<body class="cp cp-article">
+<a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+<header class="cp-top">
+  <div class="cp-top-in">
+    <a class="cp-logo" href="/" aria-label="OrdexAI, לדף הבית"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="66" height="41"></a>
+    <nav class="cp-nav" aria-label="ניווט ראשי">
+      <a href="/solutions/">פתרונות</a>
+      <a href="/integrations/">חיבור למערכות</a>
+      <a href="/guides/" aria-current="true">מרכז ידע</a>
+      <a href="/">דף הבית</a>
+    </nav>
+    <a class="cp-cta" href="https://wa.me/972556654664?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%90%D7%9E%D7%A8%20%D7%A2%D7%9C%20%D7%98%D7%A2%D7%95%D7%99%D7%95%D7%AA%20%D7%9E%D7%A7%D7%B4%D7%98%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.625a.75.75 0 00.921.921l5.772-1.466A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg><span class="l">דברו איתנו בוואטסאפ</span><span class="s">וואטסאפ</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <article class="cp-art">
+    <header class="cp-art-head">
+      <nav class="cp-crumbs" aria-label="פירורי לחם"><ol><li><a href="/">OrdexAI</a></li><li><a href="/guides/">מרכז ידע</a></li><li><span aria-current="page">טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן</span></li></ol></nav>
+      <div class="cp-kicker">מאמר: מק״טים</div>
+      <h1>טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן</h1>
+      <p class="cp-lead">רוב הטעויות במשלוח לא נולדות במחסן. הן נולדות ברגע שמישהו מתרגם הודעת וואטסאפ לשורה במערכת. אלה חמשת המקורות הנפוצים, ומה אפשר לעשות עם כל אחד.</p>
+      <p class="cp-byline">מאת <strong>לישי בן שושן</strong> · פורסם בנובמבר 2026 · קריאה של כ-2 דקות</p>
+    </header>
+    <nav class="cp-toc" aria-label="תוכן המאמר"><strong>במאמר</strong><ul><li><a href="#where">איפה הטעות נולדת</a></li><li><a href="#aliases">1. כינויים פרטיים</a></li><li><a href="#units">2. יחידות ומארזים</a></li><li><a href="#variants">3. וריאציות של אותו מוצר</a></li><li><a href="#replaced">4. מוצרים שהוחלפו או ירדו מהמדף</a></li><li><a href="#voice-photo">5. הקלטות וכתב יד</a></li><li><a href="#rule">הכלל שמחבר את כולם</a></li><li><a href="#measure">איך מודדים אם זה עובד</a></li></ul></nav>
+    <div class="cp-prose">
+<h2 id="where">איפה הטעות נולדת</h2>
+<p>הלקוח לא חושב במק״טים. הוא חושב במה שיש לו על המדף ובמה שנגמר. ההודעה שלו נכונה מבחינתו, אבל כדי שתהפוך להזמנה מישהו צריך להחליט לאיזה פריט בקטלוג כל שורה שייכת. ככל שההחלטה הזאת נעשית מהר יותר, בסוף יום ובין שיחות, כך עולה הסיכוי לטעות.</p>
+<h2 id="aliases">1. כינויים פרטיים</h2>
+<p>&quot;הצהובה הפרוסה&quot;, &quot;הכסוף הגדול&quot;, &quot;כמו של המלון&quot;. לכל לקוח יש שפה משלו, ומי שמכיר אותו מתרגם אותה בלי לחשוב. הבעיה מתחילה כשהמקליד הקבוע בחופש.</p>
+<p><strong>מה עושים:</strong> מתעדים את הכינויים ללקוח, לא כידע בראש של עובד. ברוב מערכות ה-ERP יש לזה מקום: מספר פריט של לקוח, או טבלה של כינויים לפי לקוח. (למה ההקלדה הידנית לא נגמרת, ומה האפשרויות להפסיק אותה, כתבנו ב<a href="/whatsapp-orders-guide.html">מדריך: איך מפסיקים להקליד הזמנות מוואטסאפ</a>.)</p>
+<h2 id="units">2. יחידות ומארזים</h2>
+<p>&quot;2 אקונומיקה&quot; זה שתי יחידות או שני קרטונים? זו כנראה הטעות היקרה ביותר, כי היא מכפילה או מקטינה את ההזמנה פי 4, פי 12 או פי 100.</p>
+<p><strong>מה עושים:</strong> מגדירים לכל פריט את יחידת המכירה ואת יחסי ההמרה (יחידה, שרוול, קרטון, משטח), ולא מנחשים כשהיחידה חסרה: שואלים.</p>
+<h2 id="variants">3. וריאציות של אותו מוצר</h2>
+<p>גודל, צבע, אחוז שומן, ריח, עובי. אותו שם מוצר יכול להתפצל לעשרה מק״טים, והלקוח כותב רק את השם.</p>
+<p><strong>מה עושים:</strong> כשההודעה מתאימה ליותר מפריט אחד, מציגים ללקוח את האפשרויות ונותנים לו לבחור. בחירה של שנייה אחת חוסכת החזרה.</p>
+<h2 id="replaced">4. מוצרים שהוחלפו או ירדו מהמדף</h2>
+<p>הלקוח מזמין את מה שהזמין לפני חצי שנה, אבל המוצר הוחלף בספק אחר או במארז חדש. המקליד בוחר משהו &quot;דומה&quot;, והלקוח מגלה את זה בפריקה.</p>
+<p><strong>מה עושים:</strong> מסמנים בקטלוג פריטים לא פעילים ואת הפריט שמחליף אותם, ומציגים ללקוח את ההחלפה לפני שההזמנה נסגרת.</p>
+<h2 id="voice-photo">5. הקלטות וכתב יד</h2>
+<p>הודעה קולית מהרכב או צילום של רשימה על דף מחברת. כאן הטעות היא כבר בשלב הקריאה, עוד לפני ההתאמה לקטלוג.</p>
+<p><strong>מה עושים:</strong> לא מוותרים על הערוצים האלה, כי הלקוחות לא יוותרו עליהם. אבל כל הזמנה כזאת מסתיימת בסיכום כתוב שהלקוח מאשר.</p>
+<h2 id="rule">הכלל שמחבר את כולם</h2>
+<aside class="note"><p>לא מנחשים. כשיש ספק, שואלים את הלקוח, ובסוף כל הזמנה הלקוח מאשר סיכום כתוב.</p></aside>
+<p>שני הצעדים האלה מעבירים את ההחלטה למי שבאמת יודע מה הוא רצה, ומשאירים תיעוד. כשההזמנה מגיעה למערכת, היא כבר לא &quot;מה שהבנו מההודעה&quot; אלא מה שהלקוח אישר.</p>
+<h2 id="measure">איך מודדים אם זה עובד</h2>
+<ul><li><strong>החזרות וזיכויים בגלל פריט שגוי.</strong> כמה תעודות זיכוי בחודש נפתחו בגלל מק״ט או יחידה לא נכונים.</li><li><strong>זמן הקלדה.</strong> כמה דקות עוברות מההודעה ועד שההזמנה קיימת במערכת.</li><li><strong>שאלות חוזרות.</strong> כמה פעמים חזרתם ללקוח לשאול מה הוא התכוון, אחרי שההזמנה כבר נקלטה.</li></ul>
+<p>אם רוצים לראות איך זה נראה כשההתאמה נעשית אוטומטית, עם שאלה ללקוח במקום ניחוש, יש דוגמה מלאה בעמוד <a href="/solutions/sku-matching/">התאמת מק״טים אוטומטית</a>. בארגון שעובד עם כמה מפיצים או סוכנים, הכלל הזה חשוב פי כמה: ראו <a href="/solutions/importers-distributors/">אוטומציית הזמנות למפיצים ויבואנים</a>. ולמי שעובד עם SAP, ריכזנו את <a href="/guides/sap-master-data-whatsapp-orders/">נתוני האב שכדאי לבדוק לפני שמחברים ערוץ הזמנות</a>.</p>
+    </div>
+    <aside class="cp-author" aria-label="על הכותב"><div class="cp-author-av" aria-hidden="true">ל</div><div><p class="cp-author-n">לישי בן שושן · יועץ לוגיסטיקה ומערכות SAP</p><p>לישי בן שושן מגיע מעולם הייעוץ הלוגיסטי ומערכות SAP, עם ניסיון בלוגיסטיקה ובהפצה בחברות הגדולות במשק. היום הוא מוביל את OrdexAI, שהופכת הזמנות מוואטסאפ להזמנות מסודרות במערכת.</p></div></aside>
+  </article>
+  <section class="cp-sec cp-reading" id="reading" aria-labelledby="reading-h">
+    <div class="cp-wrap">
+      <h2 id="reading-h">להמשך קריאה</h2>
+      <div class="cp-cards"><a class="cp-card" href="/solutions/sku-matching/"><span class="cp-card-k">יכולת</span><strong>התאמת מק״טים אוטומטית</strong><span class="cp-card-d">כל שורה בהזמנה, בטקסט, בהקלטה או בתמונה, מותאמת למק״ט בקטלוג שלכם. כשיש ספק, הלקוח נשאל.</span></a><a class="cp-card" href="/guides/sap-master-data-whatsapp-orders/"><span class="cp-card-k">מאמר: SAP ולוגיסטיקה</span><strong>הזמנות מוואטסאפ ו-SAP: מה לבדוק בנתוני האב</strong><span class="cp-card-d">שבע בדיקות בנתוני האב ב-SAP שכדאי לעשות לפני שמחברים ערוץ הזמנות חדש.</span></a><a class="cp-card" href="/whatsapp-orders-guide.html"><span class="cp-card-k">מדריך</span><strong>איך מפסיקים להקליד הזמנות מוואטסאפ: 3 דרכים למפיצים</strong><span class="cp-card-d">קטלוג בלינק, הקטלוג של WhatsApp Business או AI שקורא את ההודעות: מה כל דרך דורשת מהלקוחות, ומתי כל אחת מתאימה.</span></a></div>
+    </div>
+  </section>
+<section class="cp-contact" id="contact" aria-labelledby="contact-h">
+  <div class="cp-wrap">
+    <h2 id="contact-h">רוצים לראות את זה על ההזמנות שלכם?</h2>
+    <p class="cp-contact-sub">שיחה קצרה בוואטסאפ, ונראה לכם איך הזמנה עוברת מהודעה להזמנה מסודרת.</p>
+    <a class="cp-btn cp-btn-wa cp-btn-lg" href="https://wa.me/972556654664?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%90%D7%9E%D7%A8%20%D7%A2%D7%9C%20%D7%98%D7%A2%D7%95%D7%99%D7%95%D7%AA%20%D7%9E%D7%A7%D7%B4%D7%98%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.625a.75.75 0 00.921.921l5.772-1.466A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>דברו איתנו בוואטסאפ</a>
+    <div class="cp-or" aria-hidden="true"><span>או</span></div>
+    <!-- Short form: submits to info@ordexai.com via FormSubmit (assets/content.js), no third-party script -->
+    <form class="cp-form" id="contactForm" novalidate>
+      <input type="hidden" name="_subject" value="פנייה מאתר OrdexAI: טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="page" value="טעויות מק״ט בהזמנות מוואטסאפ: 5 מקורות ואיך מונעים אותן (/guides/whatsapp-order-sku-errors/)">
+      <input type="text" name="_honey" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="cp-form-intro">לא נוח לדבר עכשיו? השאירו פרטים ונחזור אליכם.</p>
+      <div class="cp-form-row">
+        <div class="cp-field">
+          <label for="cf-name">שם מלא <span class="req">*</span></label>
+          <input id="cf-name" name="name" type="text" required autocomplete="name">
+        </div>
+        <div class="cp-field">
+          <label for="cf-business">שם העסק</label>
+          <input id="cf-business" name="business" type="text" autocomplete="organization">
+        </div>
+        <div class="cp-field">
+          <label for="cf-phone">טלפון/וואטסאפ <span class="req">*</span></label>
+          <input id="cf-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="050-000-0000">
+        </div>
+      </div>
+      <div class="cp-form-foot">
+        <label class="cp-consent">
+          <input type="checkbox" id="cf-privacy" name="privacy_consent" required value="אישר/ה את מדיניות הפרטיות">
+          <span>קראתי ואני מסכים/ה ל<a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a> <span class="req">*</span></span>
+        </label>
+        <button type="submit" class="cp-btn cp-btn-wa" id="cf-submit">דברו איתי</button>
+      </div>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      <p class="cp-privacy">הפרטים ישמשו רק כדי לחזור אליכם, ולא יועברו לצד שלישי לצורכי שיווק. פרטים נוספים ב<a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="cp-foot">
+  <div class="cp-foot-in">
+    <a href="/" aria-label="OrdexAI, לדף הבית"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="74" height="46"></a>
+    <nav aria-label="ניווט תחתון">
+      <a href="/">דף הבית</a><a href="/solutions/">פתרונות</a><a href="/integrations/">חיבור למערכות</a><a href="/guides/">מרכז ידע</a><a href="/privacy-policy.html">מדיניות פרטיות</a><a href="/accessibility.html">הצהרת נגישות</a>
+    </nav>
+    
+    <p class="cp-legal">© 2026 OrdexAI. כל הזכויות שמורות. OrdexAI מופעל על ידי לישי שמעון בן שושן.</p>
+  </div>
+</footer>
+<!-- Accessibility widget (IS 5568 / WCAG AA) -->
+<div class="a11y" role="region" aria-label="נגישות">
+  <button type="button" class="a11y-toggle" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><span aria-hidden="true">♿</span></button>
+  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="הגדרות נגישות" hidden>
+    <div class="a11y-title">נגישות</div>
+    <div class="a11y-row">
+      <span>גודל טקסט</span>
+      <div class="a11y-btns">
+        <button type="button" data-a11y="font-dec" aria-label="הקטנת טקסט">A−</button>
+        <button type="button" data-a11y="font-reset" aria-label="איפוס גודל הטקסט">A</button>
+        <button type="button" data-a11y="font-inc" aria-label="הגדלת טקסט">A+</button>
+      </div>
+    </div>
+    <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false">עצירת אנימציות</button>
+    <button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
+    <a class="a11y-opt" href="/accessibility.html">הצהרת נגישות</a>
+    <button type="button" class="a11y-opt a11y-reset" data-a11y="reset">איפוס הגדרות</button>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{{> head}}
+<body class="cp cp-article">
+{{> header}}
+<main id="main" tabindex="-1">
+  <article class="cp-art">
+    <header class="cp-art-head">
+      {{{breadcrumbs}}}
+      <div class="cp-kicker">{{kicker}}</div>
+      <h1>{{h1}}</h1>
+      <p class="cp-lead">{{lead}}</p>
+      <p class="cp-byline">{{{byline}}}</p>
+    </header>
+    {{{toc}}}
+    <div class="cp-prose">
+{{{body}}}
+    </div>
+    {{{authority}}}
+  </article>
+{{{reading}}}
+{{> contact}}
+</main>
+{{> footer}}
+{{> a11y}}
+</body>
+</html>
