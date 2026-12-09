@@ -10,10 +10,7 @@ module.exports = {
   // D5: professional articles are published under the author's name, with a link to the LinkedIn profile.
   // linkedin is also used as Article.author.sameAs. The build warns while it is empty.
   author: {
-    name: 'לישי בן שושן',
-    role: 'יועץ לוגיסטיקה ומערכות SAP',
-    bio: 'לישי בן שושן מגיע מעולם הייעוץ הלוגיסטי ומערכות SAP, עם ניסיון בלוגיסטיקה ובהפצה בחברות הגדולות במשק. היום הוא מוביל את OrdexAI, שהופכת הזמנות מוואטסאפ להזמנות מסודרות במערכת.',
-    linkedin: '',
+    linkedin: '',   // name, role and bio per language: _tools/content/i18n.js
   },
 
   // Hand-written article pages that are part of the knowledge center (/guides/) but not built from Markdown.
@@ -27,16 +24,10 @@ module.exports = {
       published: '2026-10-11',
       kicker: 'מדריך',
       area: 'guides',
+      ref: 'whatsapp-orders-guide',   // English and Spanish versions name this ref
       whatsapp_text: 'היי, קראתי את המדריך באתר ואשמח לשמוע על OrdexAI 👋',
     },
   ],
 
-  // Wording per integration status (D1). "live" only after an order was created at a real customer.
-  status: {
-    live: { label: 'פעיל', text: sys => `ההזמנה נקלטת ישירות ב-${sys}` },
-    onboarding: { label: 'בהקמה', text: sys => `מחברים את ${sys} כחלק מתהליך ההקמה` },
-    file: { label: 'ייצוא קובץ', text: sys => `הפקת קובץ מוכן לקליטה ב-${sys}` },
-  },
-  // Phrases that present direct ingestion as an existing capability. Allowed only on a "live" integration page.
-  directIngestion: /נקלט(?:ת|ות|ים)?\s+(?:ישירות|ישר)|(?:ישירות|ישר)\s+(?:ל|ב)(?:מערכת|-?ERP|-?SAP|-?Priority|פריוריטי)/,
+  // Wording per integration status (D1) and the direct-ingestion check: _tools/content/i18n.js, per language.
 };

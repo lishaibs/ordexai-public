@@ -1,10 +1,11 @@
 <footer class="cp-foot">
   <div class="cp-foot-in">
-    <a href="/" aria-label="OrdexAI, לדף הבית"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="74" height="46"></a>
-    <nav aria-label="ניווט תחתון">
-      <a href="/">דף הבית</a><a href="/solutions/">פתרונות</a><a href="/integrations/">חיבור למערכות</a><a href="/guides/">מרכז ידע</a><a href="/privacy-policy.html">מדיניות פרטיות</a><a href="/accessibility.html">הצהרת נגישות</a>
+    <a href="{{L.home}}" aria-label="{{L.logoAria}}"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="74" height="46"></a>
+    <nav aria-label="{{L.footAria}}">
+      <a href="{{L.home}}">{{L.homeName}}</a><a href="{{L.areas.solutions.url}}">{{L.areas.solutions.name}}</a><a href="{{L.areas.integrations.url}}">{{L.areas.integrations.name}}</a><a href="{{L.areas.guides.url}}">{{L.areas.guides.name}}</a><a href="{{L.privacy.url}}">{{L.privacy.name}}</a><a href="{{L.a11y.url}}">{{L.a11y.name}}</a>
     </nav>
+{{{langs}}}
     {{{trademarks}}}
-    <p class="cp-legal">© {{year}} OrdexAI. כל הזכויות שמורות. OrdexAI מופעל על ידי לישי שמעון בן שושן.</p>
+    <p class="cp-legal">© {{year}} OrdexAI. {{L.legal}}</p>
   </div>
 </footer>

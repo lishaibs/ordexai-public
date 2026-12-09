@@ -53,7 +53,12 @@ function inline(s) {
 // result: the approved outcome
 // note: footnote (e.g. "names and SKUs are fictitious")
 // ```
+// Interface labels of the example figure, per language (set by the build before each page: setLabels(i18n[lang].example)).
+let LBL = null;
+const setLabels = l => { LBL = l; };
+
 function renderExample(text) {
+  if (!LBL) throw new Error('example labels not set (setLabels)');
   const rows = text.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
     const m = l.match(/^([a-z]+):\s*(.*)$/);
     if (!m) throw new Error('example: cannot read line: ' + l);
@@ -61,13 +66,13 @@ function renderExample(text) {
   });
   const get = k => rows.filter(r => r.k === k);
   const one = k => (get(k)[0] || { parts: [''] }).parts;
-  const customer = one('customer')[0] || 'לקוח';
+  const customer = one('customer')[0] || LBL.customer;
   const time = one('time')[0] || '08:12';
   const chat = [];
   for (const r of rows) {
     if (r.k === 'in') chat.push(`<div class="ex-msg in"><p>${inline(r.parts.join(' | '))}</p><span class="ex-t">${esc(time)}</span></div>`);
-    if (r.k === 'voice') chat.push(`<div class="ex-msg in ex-voice"><span class="ex-play" aria-hidden="true"></span><span class="ex-wave" aria-hidden="true"></span><span class="ex-len">${esc(r.parts[0])}</span><p class="ex-tr"><span class="ex-lbl">הקלטה:</span> ${inline(r.parts.slice(1).join(' | '))}</p></div>`);
-    if (r.k === 'photo') chat.push(`<div class="ex-msg in ex-photo"><span class="ex-ph" aria-hidden="true"></span><p><span class="ex-lbl">תמונה:</span> ${inline(r.parts.join(' | '))}</p></div>`);
+    if (r.k === 'voice') chat.push(`<div class="ex-msg in ex-voice"><span class="ex-play" aria-hidden="true"></span><span class="ex-wave" aria-hidden="true"></span><span class="ex-len">${esc(r.parts[0])}</span><p class="ex-tr"><span class="ex-lbl">${esc(LBL.voice)}</span> ${inline(r.parts.slice(1).join(' | '))}</p></div>`);
+    if (r.k === 'photo') chat.push(`<div class="ex-msg in ex-photo"><span class="ex-ph" aria-hidden="true"></span><p><span class="ex-lbl">${esc(LBL.photo)}</span> ${inline(r.parts.join(' | '))}</p></div>`);
     if (r.k === 'ask') chat.push(`<div class="ex-msg out"><p>${inline(r.parts[0])}</p><div class="ex-btns">${r.parts.slice(1).map(o => `<span>${inline(o)}</span>`).join('')}</div></div>`);
     if (r.k === 'answer') chat.push(`<div class="ex-msg in ex-pick"><p>${inline(r.parts[0])}</p></div>`);
   }
@@ -76,11 +81,11 @@ function renderExample(text) {
   const tr = lines.map(({ parts: [w, item, sku, qty, tag] }) =>
     `<tr><td>${inline(w || '')}</td><td>${inline(item || '')}${tag ? ` <span class="ex-tag">${inline(tag)}</span>` : ''}</td><td dir="ltr" class="ex-sku">${esc(sku || '')}</td><td>${inline(qty || '')}</td></tr>`).join('\n');
   const note = get('note').map(r => `<p class="ex-note">${inline(r.parts.join(' | '))}</p>`).join('');
-  return `<figure class="ex" aria-label="דוגמה: מהודעת וואטסאפ להזמנה מאושרת">
+  return `<figure class="ex" aria-label="${esc(LBL.figure)}">
   <div class="ex-chat"><div class="ex-head"><span class="ex-av" aria-hidden="true">${esc(customer.trim()[0] || '')}</span><b>${esc(customer)}</b></div><div class="ex-wall">${chat.join('')}</div></div>
   <div class="ex-side">
-    <div class="ex-step">מה OrdexAI זיהתה</div>
-    <div class="ex-tbl" tabindex="0" role="region" aria-label="השורות שזוהו בהזמנה"><table><thead><tr><th scope="col">מה נכתב</th><th scope="col">פריט בקטלוג</th><th scope="col">מק״ט</th><th scope="col">כמות</th></tr></thead><tbody>
+    <div class="ex-step">${esc(LBL.step)}</div>
+    <div class="ex-tbl" tabindex="0" role="region" aria-label="${esc(LBL.table)}"><table><thead><tr>${LBL.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>
 ${tr}
     </tbody></table></div>
     <div class="ex-result"><span aria-hidden="true">✓</span><p>${inline(one('result').join(' | '))}</p></div>
@@ -174,4 +179,4 @@ function sections(src) {
   return res;
 }
 
-module.exports = { frontMatter, markdown, sections, inline, esc };
+module.exports = { frontMatter, markdown, sections, inline, esc, setLabels };

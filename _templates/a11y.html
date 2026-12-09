@@ -1,20 +1,20 @@
 <!-- Accessibility widget (IS 5568 / WCAG AA) -->
-<div class="a11y" role="region" aria-label="נגישות">
-  <button type="button" class="a11y-toggle" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><span aria-hidden="true">♿</span></button>
-  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="הגדרות נגישות" hidden>
-    <div class="a11y-title">נגישות</div>
+<div class="a11y" role="region" aria-label="{{L.a11yUi.region}}">
+  <button type="button" class="a11y-toggle" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="{{L.a11yUi.menu}}"><span aria-hidden="true">♿</span></button>
+  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="{{L.a11yUi.panel}}" hidden>
+    <div class="a11y-title">{{L.a11yUi.region}}</div>
     <div class="a11y-row">
-      <span>גודל טקסט</span>
+      <span>{{L.a11yUi.size}}</span>
       <div class="a11y-btns">
-        <button type="button" data-a11y="font-dec" aria-label="הקטנת טקסט">A−</button>
-        <button type="button" data-a11y="font-reset" aria-label="איפוס גודל הטקסט">A</button>
-        <button type="button" data-a11y="font-inc" aria-label="הגדלת טקסט">A+</button>
+        <button type="button" data-a11y="font-dec" aria-label="{{L.a11yUi.dec}}">A−</button>
+        <button type="button" data-a11y="font-reset" aria-label="{{L.a11yUi.reset}}">A</button>
+        <button type="button" data-a11y="font-inc" aria-label="{{L.a11yUi.inc}}">A+</button>
       </div>
     </div>
-    <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
-    <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false">עצירת אנימציות</button>
-    <button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
-    <a class="a11y-opt" href="/accessibility.html">הצהרת נגישות</a>
-    <button type="button" class="a11y-opt a11y-reset" data-a11y="reset">איפוס הגדרות</button>
+    <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false">{{L.a11yUi.contrast}}</button>
+    <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false">{{L.a11yUi.motion}}</button>
+    <button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false">{{L.a11yUi.links}}</button>
+    <a class="a11y-opt" href="{{L.a11y.url}}">{{L.a11yUi.statement}}</a>
+    <button type="button" class="a11y-opt a11y-reset" data-a11y="reset">{{L.a11yUi.resetAll}}</button>
   </div>
 </div>

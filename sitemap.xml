@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.ordexai.com/</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/"/>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://www.ordexai.com/en/</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/"/>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://www.ordexai.com/es/</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/"/>
@@ -33,6 +33,10 @@
   <url>
     <loc>https://www.ordexai.com/whatsapp-orders-guide.html</loc>
     <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/whatsapp-orders-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/stop-typing-whatsapp-orders/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/dejar-de-tipear-pedidos-de-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/whatsapp-orders-guide.html"/>
   </url>
   <url>
     <loc>https://www.ordexai.com/privacy-policy.html</loc>
@@ -58,34 +62,210 @@
   </url>
   <url>
     <loc>https://www.ordexai.com/guides/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/guides/"/>
   </url>
   <url>
     <loc>https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/</loc>
     <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/sap-master-data-whatsapp-orders/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/datos-maestros-sap-pedidos-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/"/>
   </url>
   <url>
     <loc>https://www.ordexai.com/guides/whatsapp-order-sku-errors/</loc>
     <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/guides/whatsapp-order-sku-errors/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/whatsapp-order-sku-errors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/errores-de-codigo-en-pedidos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/guides/whatsapp-order-sku-errors/"/>
   </url>
   <url>
     <loc>https://www.ordexai.com/integrations/</loc>
     <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/integrations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/integrations/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/integraciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/integrations/"/>
   </url>
   <url>
     <loc>https://www.ordexai.com/solutions/importers-distributors/</loc>
     <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/importers-distributors/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/importers-distributors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/importadores-distribuidores/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/importers-distributors/"/>
   </url>
   <url>
     <loc>https://www.ordexai.com/solutions/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/"/>
   </url>
   <url>
     <loc>https://www.ordexai.com/solutions/sku-matching/</loc>
     <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/sku-matching/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/sku-matching/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/codigos-de-producto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/sku-matching/"/>
   </url>
   <url>
     <loc>https://www.ordexai.com/solutions/ordering-app-adoption/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/ordering-app-adoption/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/b2b-portal-adoption/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/portal-b2b/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/ordering-app-adoption/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/en/guides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/en/guides/sap-master-data-whatsapp-orders/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/sap-master-data-whatsapp-orders/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/datos-maestros-sap-pedidos-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/en/guides/stop-typing-whatsapp-orders/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/whatsapp-orders-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/stop-typing-whatsapp-orders/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/dejar-de-tipear-pedidos-de-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/whatsapp-orders-guide.html"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/en/guides/whatsapp-order-sku-errors/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/guides/whatsapp-order-sku-errors/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/whatsapp-order-sku-errors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/errores-de-codigo-en-pedidos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/guides/whatsapp-order-sku-errors/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/en/integrations/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/integrations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/integrations/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/integraciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/integrations/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/en/solutions/b2b-portal-adoption/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/ordering-app-adoption/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/b2b-portal-adoption/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/portal-b2b/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/ordering-app-adoption/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/en/solutions/importers-distributors/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/importers-distributors/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/importers-distributors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/importadores-distribuidores/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/importers-distributors/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/en/solutions/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/en/solutions/sku-matching/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/sku-matching/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/sku-matching/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/codigos-de-producto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/sku-matching/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/es/guias/datos-maestros-sap-pedidos-whatsapp/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/sap-master-data-whatsapp-orders/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/datos-maestros-sap-pedidos-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/guides/sap-master-data-whatsapp-orders/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/es/guias/dejar-de-tipear-pedidos-de-whatsapp/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/whatsapp-orders-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/stop-typing-whatsapp-orders/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/dejar-de-tipear-pedidos-de-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/whatsapp-orders-guide.html"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/es/guias/errores-de-codigo-en-pedidos/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/guides/whatsapp-order-sku-errors/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/whatsapp-order-sku-errors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/errores-de-codigo-en-pedidos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/guides/whatsapp-order-sku-errors/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/es/guias/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/guias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/es/integraciones/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/integrations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/integrations/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/integraciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/integrations/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/es/soluciones/codigos-de-producto/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/sku-matching/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/sku-matching/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/codigos-de-producto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/sku-matching/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/es/soluciones/importadores-distribuidores/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/importers-distributors/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/importers-distributors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/importadores-distribuidores/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/importers-distributors/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/es/soluciones/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/"/>
+  </url>
+  <url>
+    <loc>https://www.ordexai.com/es/soluciones/portal-b2b/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.ordexai.com/solutions/ordering-app-adoption/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/solutions/b2b-portal-adoption/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/soluciones/portal-b2b/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/solutions/ordering-app-adoption/"/>
   </url>
 </urlset>

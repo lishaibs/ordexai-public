@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Built by _tools/build-content.js from _content/es/integraciones/index.md. Edit the Markdown file, then run: node _tools/build-content.js -->
+  <title>Conectá los pedidos de WhatsApp con tu sistema de gestión (ERP) | OrdexAI</title>
+  <meta name="description" content="Cómo se conecta OrdexAI con tu ERP: conexión segura, pruebas de códigos y condiciones, y una puesta en marcha gradual. Tu ERP sigue siendo la fuente de verdad.">
+  <meta name="theme-color" content="#0c3b2b">
+  <link rel="canonical" href="https://www.ordexai.com/es/integraciones/">
+  <link rel="alternate" hreflang="he" href="https://www.ordexai.com/integrations/">
+  <link rel="alternate" hreflang="en" href="https://www.ordexai.com/en/integrations/">
+  <link rel="alternate" hreflang="es" href="https://www.ordexai.com/es/integraciones/">
+  <link rel="alternate" hreflang="x-default" href="https://www.ordexai.com/integrations/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OrdexAI">
+  <meta property="og:url" content="https://www.ordexai.com/es/integraciones/">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:title" content="Conectá los pedidos de WhatsApp con tu sistema de gestión">
+  <meta property="og:description" content="Cómo se conecta OrdexAI con tu ERP: conexión segura, pruebas de códigos y condiciones, y una puesta en marcha gradual. Tu ERP sigue siendo la fuente de verdad.">
+  <meta property="og:image" content="https://www.ordexai.com/assets/og-image-es.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OrdexAI — Tus pedidos. Por WhatsApp. Sin apps.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "OrdexAI",
+            "item": "https://www.ordexai.com/es/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integraciones",
+            "item": "https://www.ordexai.com/es/integraciones/"
+          }
+        ]
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://www.ordexai.com/es/integraciones/#page",
+        "name": "Integraciones",
+        "description": "Cómo se conecta OrdexAI con tu ERP: conexión segura, pruebas de códigos y condiciones, y una puesta en marcha gradual. Tu ERP sigue siendo la fuente de verdad.",
+        "url": "https://www.ordexai.com/es/integraciones/",
+        "inLanguage": "es",
+        "isPartOf": {
+          "@id": "https://www.ordexai.com/#website"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Heebo:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Heebo:wght@400;500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/content.css">
+  <script src="/assets/content.js" defer></script>
+</head>
+<body class="cp cp-hub">
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<header class="cp-top">
+  <div class="cp-top-in">
+    <a class="cp-logo" href="/es/" aria-label="OrdexAI, página de inicio"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="66" height="41"></a>
+    <nav class="cp-nav" aria-label="Navegación principal">
+      <a href="/es/soluciones/">Soluciones</a>
+      <a href="/es/integraciones/" aria-current="page">Integraciones</a>
+      <a href="/es/guias/">Guías</a>
+      <a href="/es/">Inicio</a>
+    </nav>
+    <a class="cp-cta" href="https://wa.me/972556654664?text=%C2%A1Hola!%20Le%C3%AD%20en%20la%20web%20sobre%20la%20integraci%C3%B3n%20con%20el%20ERP%20y%20quiero%20ver%20c%C3%B3mo%20funcionar%C3%ADa%20con%20nuestro%20sistema" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.625a.75.75 0 00.921.921l5.772-1.466A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg><span class="l">Escribinos por WhatsApp</span><span class="s">WhatsApp</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="cp-hero">
+    <div class="cp-wrap">
+      <nav class="cp-crumbs" aria-label="Ruta de navegación"><ol><li><a href="/es/">OrdexAI</a></li><li><span aria-current="page">Integraciones</span></li></ol></nav>
+      <div class="cp-kicker">La conexión con tus sistemas</div>
+      <h1>Conectá los pedidos de WhatsApp con tu sistema de gestión</h1>
+      <p class="cp-lead">Tus clientes siguen pidiendo por WhatsApp, y el objetivo es que los pedidos confirmados lleguen al sistema con el que ya trabajás. Así es el proceso de conexión, y estas son las reglas que no cambian con ningún sistema.</p>
+    </div>
+  </section>
+  <section class="cp-sec" id="steps" aria-labelledby="steps-h">
+    <div class="cp-wrap">
+      <h2 id="steps-h">Cómo se conecta<span class="pt">:</span> tres pasos</h2>
+<ol class="cp-steps"><li><strong>Conexión y configuración.</strong> Una conexión segura con el sistema de gestión de tu empresa, y la configuración de tu catálogo, tus clientes y tus reglas de trabajo, como los días de entrega y el horario de cierre.</li><li><strong>Pruebas de correspondencia.</strong> Pruebas controladas que verifican que todos los códigos, las unidades y las condiciones coincidan con lo que pasa en la realidad, antes de que un pedido real llegue al sistema.</li><li><strong>Puesta en marcha.</strong> Una activación gradual y segura de la toma de pedidos, por lo general primero con un grupo chico de clientes y después con todos.</li></ol>
+    </div>
+  </section>
+  <section class="cp-sec cp-sec-tint" id="principles" aria-labelledby="principles-h">
+    <div class="cp-wrap">
+      <h2 id="principles-h">Tres reglas que no cambian</h2>
+<ul><li><strong>Tu ERP es la fuente de verdad.</strong> El catálogo, los clientes y las listas de precios siguen en tu sistema. OrdexAI trabaja con ellos y no mantiene una copia propia.</li><li><strong>El precio siempre lo define el ERP.</strong> OrdexAI no calcula precios ni los inventa.</li><li><strong>Ningún pedido pasa sin confirmación.</strong> Un pedido llega a tu sistema solo después de que el cliente lo confirmó por WhatsApp, o lo envió él mismo desde la página de pedido.</li></ul>
+    </div>
+  </section>
+  <section class="cp-sec" id="which" aria-labelledby="which-h">
+    <div class="cp-wrap">
+      <h2 id="which-h">¿Con qué sistema trabajás?</h2>
+<p>¿Usás Tango, Bejerman, SAP Business One, Odoo, Memory u otro sistema? Contanos cuál y qué versión, y vemos juntos la mejor forma de conectarlo y qué vamos a necesitar de tu parte.</p>
+    </div>
+  </section>
+  <section class="cp-sec cp-sec-tint" id="no-erp" aria-labelledby="no-erp-h">
+    <div class="cp-wrap">
+      <h2 id="no-erp-h">¿No tenés sistema de gestión?</h2>
+<p>Podés empezar igual. Los pedidos confirmados se juntan en una sola lista, y recibís una lista de preparación en PDF y un archivo Excel o CSV listo para cargar.</p>
+<aside class="note"><p>Todas las integraciones se describen acá a nivel de proceso. Los detalles técnicos de cada sistema los revisamos con vos en la primera charla.</p></aside>
+    </div>
+  </section>
+  <section class="cp-sec" id="more" aria-labelledby="more-h">
+    <div class="cp-wrap">
+      <h2 id="more-h">Soluciones y artículos relacionados</h2>
+<ul><li><a href="/es/soluciones/codigos-de-producto/">Asociación automática de códigos</a>: cómo cada línea del pedido llega al código correcto de tu catálogo.</li><li><a href="/es/guias/datos-maestros-sap-pedidos-whatsapp/">Pedidos por WhatsApp y SAP: qué revisar en los datos maestros</a>: una lista de control antes de conectar un nuevo canal de pedidos.</li></ul>
+    </div>
+  </section>
+<section class="cp-contact" id="contact" aria-labelledby="contact-h">
+  <div class="cp-wrap">
+    <h2 id="contact-h">¿Con qué sistema trabajás?</h2>
+    <p class="cp-contact-sub">Contanos por WhatsApp y vemos juntos cuál es la mejor forma de conectarlo.</p>
+    <a class="cp-btn cp-btn-wa cp-btn-lg" href="https://wa.me/972556654664?text=%C2%A1Hola!%20Le%C3%AD%20en%20la%20web%20sobre%20la%20integraci%C3%B3n%20con%20el%20ERP%20y%20quiero%20ver%20c%C3%B3mo%20funcionar%C3%ADa%20con%20nuestro%20sistema" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.625a.75.75 0 00.921.921l5.772-1.466A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>Escribinos por WhatsApp</a>
+    <div class="cp-or" aria-hidden="true"><span>o</span></div>
+    <!-- Short form: submits to info@ordexai.com via FormSubmit (assets/content.js), no third-party script -->
+    <form class="cp-form" id="contactForm" novalidate>
+      <input type="hidden" name="_subject" value="Contacto desde el sitio de OrdexAI (español): Integraciones">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="page" value="Integraciones (/es/integraciones/)">
+      <input type="text" name="_honey" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="cp-form-intro">¿Ahora no podés hablar? Dejanos tus datos y te contactamos.</p>
+      <div class="cp-form-row">
+        <div class="cp-field">
+          <label for="cf-name">Nombre y apellido <span class="req">*</span></label>
+          <input id="cf-name" name="name" type="text" required autocomplete="name">
+        </div>
+        <div class="cp-field">
+          <label for="cf-business">Empresa</label>
+          <input id="cf-business" name="business" type="text" autocomplete="organization">
+        </div>
+        <div class="cp-field">
+          <label for="cf-phone">WhatsApp o teléfono <span class="req">*</span></label>
+          <input id="cf-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+54 9 11 2345-6789">
+        </div>
+        <div class="cp-field">
+          <label for="cf-country">País</label>
+          <input id="cf-country" name="country" type="text" autocomplete="country-name" placeholder="Argentina">
+        </div>
+
+      </div>
+      <div class="cp-form-foot">
+        <label class="cp-consent">
+          <input type="checkbox" id="cf-privacy" name="privacy_consent" required value="Aceptó la política de privacidad y la transferencia internacional de sus datos">
+          <span>Leí y acepto la <a href="/es/privacidad.html" target="_blank" rel="noopener noreferrer">política de privacidad</a>, incluida la transferencia internacional de mis datos que allí se describe <span class="req">*</span></span>
+        </label>
+        <button type="submit" class="cp-btn cp-btn-wa" id="cf-submit">Quiero que me contacten</button>
+      </div>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      <p class="cp-privacy">Usamos tus datos solo para responderte. No los vendemos ni los cedemos a terceros con fines de marketing. Más información en la <a href="/es/privacidad.html" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</p>
+<p class="cp-privacy">El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto, conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="cp-foot">
+  <div class="cp-foot-in">
+    <a href="/es/" aria-label="OrdexAI, página de inicio"><img src="/assets/ordexai-logo.png" alt="OrdexAI" width="74" height="46"></a>
+    <nav aria-label="Navegación inferior">
+      <a href="/es/">Inicio</a><a href="/es/soluciones/">Soluciones</a><a href="/es/integraciones/">Integraciones</a><a href="/es/guias/">Guías</a><a href="/es/privacidad.html">Política de privacidad</a><a href="/es/accesibilidad.html">Accesibilidad</a>
+    </nav>
+    <nav class="cp-langs" aria-label="Idioma"><a href="/integrations/" lang="he" hreflang="he">עברית</a><a href="/en/integrations/" lang="en" hreflang="en">English</a><span lang="es" aria-current="page">Español</span></nav>
+    <p class="cp-tm">Los nombres de sistemas mencionados en esta página son marcas registradas de sus titulares. OrdexAI no es un producto de esos titulares ni está vinculada a ellos.</p>
+    <p class="cp-legal">© 2026 OrdexAI. Todos los derechos reservados. OrdexAI es operado por Lishai Shimon Ben Shoshan.</p>
+  </div>
+</footer>
+<!-- Accessibility widget (IS 5568 / WCAG AA) -->
+<div class="a11y" role="region" aria-label="Accesibilidad">
+  <button type="button" class="a11y-toggle" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="Menú de accesibilidad"><span aria-hidden="true">♿</span></button>
+  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Opciones de accesibilidad" hidden>
+    <div class="a11y-title">Accesibilidad</div>
+    <div class="a11y-row">
+      <span>Tamaño del texto</span>
+      <div class="a11y-btns">
+        <button type="button" data-a11y="font-dec" aria-label="Achicar el texto">A−</button>
+        <button type="button" data-a11y="font-reset" aria-label="Tamaño original del texto">A</button>
+        <button type="button" data-a11y="font-inc" aria-label="Agrandar el texto">A+</button>
+      </div>
+    </div>
+    <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false">Alto contraste</button>
+    <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false">Detener animaciones</button>
+    <button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false">Resaltar enlaces</button>
+    <a class="a11y-opt" href="/es/accesibilidad.html">Declaración de accesibilidad</a>
+    <button type="button" class="a11y-opt a11y-reset" data-a11y="reset">Restablecer</button>
+  </div>
+</div>
+</body>
+</html>
